@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Hero C Dermaga Gelap</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{text-decoration:none}
+a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #4FB0E3;outline-offset:2px}
+details>summary{list-style:none;cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+details[open] .fq{transform:rotate(45deg)}
+.fq{transition:transform .2s}
+.card{transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.lk:hover{text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.fq,.card{transition:none}.card:hover{transform:none}}
+</style>
+</helmet>
+<div style="width:100%;background:#fff;font-family:'IBM Plex Sans',system-ui,sans-serif">
+<dc-import name="Header" active="beranda" hint-size="100%,112px"></dc-import>
+<section style="position:relative;width:100%;min-height:clamp(560px,46vw,640px);background:#0C1B26;overflow:hidden;display:flex;align-items:center;font-family:'IBM Plex Sans',system-ui,sans-serif">
+  <img src="/_blob/d2048a85e3a3e33b956ceaed3c70131b" alt="yard kontainer dengan crane gantri saat senja, kontainer warna-warni tanpa logo" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%;">
+  <div style="position:absolute;inset:0;background:{{ overlayC }}"></div>
+  <div style="position:relative;width:100%;max-width:1440px;margin:0 auto;box-sizing:border-box;padding:56px clamp(20px,5.5vw,80px) 56px"><div style="max-width:640px;display:flex;flex-direction:column">
+  <div style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;letter-spacing:.04em;color:#fff;margin-bottom:14px"><span style="width:10px;height:10px;background:#E0674F;display:inline-block"></span>Pelayaran dan freight forwarding, Semarang</div>
+  <h1 style="margin:0;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-weight:700;font-size:clamp(40px,5.2vw,72px);line-height:1.04;letter-spacing:-0.03em;color:#fff">Muatan Anda, sampai ke pulau mana pun.</h1>
+  <div style="margin-top:24px;display:flex;flex-direction:column;gap:4px;font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:#C5D0D8"><span>Kontainer antar pulau dari Tanjung Emas, Semarang.</span><span>Ekspor-impor lewat mitra, dokumen kepabeanan diurus tim PPJK kami.</span></div>
+  <div style="margin-top:32px;display:flex;flex-wrap:wrap;gap:12px"><a href="{{ lk.req }}" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;box-sizing:border-box;border-radius:8px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-weight:600;font-size:16px;text-align:center;background:#fff;color:#0C1B26;border:2px solid #fff;">Minta penawaran</a><a href="#rute" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;box-sizing:border-box;border-radius:8px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-weight:600;font-size:16px;text-align:center;background:transparent;color:#fff;border:2px solid #fff;">Lihat rute</a></div>
+</div></div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mobile":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":780}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const mobile = !!this.props.mobile;
+    const M = (a, b) => (mobile ? b : a);
+    return {
+      overlayA: mobile ? 'linear-gradient(90deg,rgba(12,27,38,.92),rgba(12,27,38,.82))' : 'linear-gradient(90deg,rgba(12,27,38,.9) 0%,rgba(12,27,38,.74) 42%,rgba(12,27,38,0) 80%)',
+      overlayC: mobile ? 'linear-gradient(90deg,rgba(12,27,38,.95),rgba(12,27,38,.88))' : 'linear-gradient(90deg,#0C1B26 0%,#0C1B26 36%,rgba(12,27,38,.6) 72%,rgba(12,27,38,.25) 100%)',
+      lk: { req: M('MintaPenawaran.dc.html','M-MintaPenawaran.dc.html'), net: M('Jaringan.dc.html','M-Jaringan.dc.html'), jad: M('Jadwal.dc.html','M-Jadwal.dc.html'), alat: M('AlatBantu.dc.html','M-AlatBantu.dc.html'), detail: M('Detail.dc.html','M-Detail.dc.html'), lay: 'Layanan.dc.html', tentang: 'Tentang.dc.html', kontak: 'Kontak.dc.html' },
+    };
+  }
+}
+</script>
+</body>
+</html>

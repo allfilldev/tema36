@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Jadwal Haluan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{text-decoration:none}
+a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #4FB0E3;outline-offset:2px}
+details>summary{list-style:none;cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+details[open] .fq{transform:rotate(45deg)}
+.fq{transition:transform .2s}
+.card{transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.lk:hover{text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.fq,.card{transition:none}.card:hover{transform:none}}
+</style>
+</helmet>
+<div style="width:100%;background:#fff;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#0C1B26">
+<dc-import name="Header" active="jadwal" mobile="{{ mobile }}" hint-size="100%,112px"></dc-import>
+<section style="width:100%;background:#F2F5F7;box-sizing:border-box;padding:clamp(36px,4.5vw,64px) 0;font-family:'IBM Plex Sans',system-ui,sans-serif"><div style="width:100%;max-width:1440px;margin:0 auto;box-sizing:border-box;padding:0 clamp(20px,5.5vw,80px);">
+  <div style="font-size:14px;color:#5B6770;margin-bottom:16px"><a class="lk" href="{{ lk.home }}" style="color:#5B6770">Beranda</a> &nbsp;/&nbsp; <span style="color:#0C1B26;font-weight:600">Jadwal</span></div>
+  <h1 style="margin:0;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-weight:700;font-size:clamp(34px,4.4vw,60px);line-height:1.06;letter-spacing:-0.03em;color:#0C1B26;max-width:900px">Jadwal jelas, kabar jelas.</h1>
+  <p style="margin:16px 0 0;font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:#3A4650;max-width:720px">Keberangkatan dari Tanjung Emas untuk empat pekan ke depan.</p></div></section>
+<section style="width:100%;box-sizing:border-box;background:#fff;padding:clamp(48px,6vw,80px) 0;"><div style="width:100%;max-width:1440px;margin:0 auto;box-sizing:border-box;padding:0 clamp(20px,5.5vw,80px);"><div style="display:flex;flex-direction:column;gap:20px">
+  <div style="display:flex;align-items:flex-start;gap:12px;padding:16px 20px;border-radius:10px;background:#F2F5F7;border-left:0">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B8402B" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16h.01"/></svg>
+    <div style="font-size:16px;line-height:1.55;color:#0C1B26"><strong>Jadwal perkiraan, konfirmasi ke tim kami sebelum booking.</strong> Jadwal dapat berubah. Tanggal tanpa keberangkatan (contoh): {{ nosail }}. Diperbarui: 14 Desember 2026 (contoh).</div></div>
+  <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end">
+    <div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:6px"><span style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em;min-width:0">WILAYAH</span><div style="display:flex;flex-wrap:{{ chipWrap }};gap:10px;overflow-x:auto;padding-bottom:4px"><sc-for list="{{ chips }}" as="c" hint-placeholder-count="6"><button onClick="{{ c.on }}" style="{{ c.st }}">{{ c.n }}</button></sc-for></div></div>
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em;min-width:0;flex:0 1 260px;width:100%">TUJUAN<select value="{{ dest }}" onChange="{{ onDest }}" style="height:48px;width:100%;box-sizing:border-box;border:1.5px solid #5B6770;border-radius:8px;padding:0 12px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;color:#0C1B26;background:#fff"><option value="all">Semua tujuan</option><option value="belawan">Belawan</option><option value="palembang">Palembang</option><option value="panjang">Panjang</option><option value="banjarmasin">Banjarmasin</option><option value="pontianak">Pontianak</option><option value="balikpapan">Balikpapan</option><option value="makassar">Makassar</option><option value="kendari">Kendari</option><option value="palu">Palu</option><option value="bitung">Bitung</option><option value="benoa">Benoa</option><option value="lembar">Lembar</option><option value="kupang">Kupang</option><option value="ambon">Ambon</option><option value="sorong">Sorong</option><option value="jayapura">Jayapura</option></select></label>
+  </div>
+  <div style="font-size:15px;color:#5B6770"><span style="font-variant-numeric:tabular-nums;font-weight:600;color:#0C1B26">{{ count }}</span> keberangkatan dalam 4 pekan, menampilkan {{ shown }} pertama.</div>
+  <div style="overflow-x:auto;border:1px solid #E1E6EA;border-radius:10px;background:#fff"><div role="table" aria-label="Jadwal keberangkatan" style="min-width:760px"><div role="row" style="display:grid;grid-template-columns:1.6fr 1fr 1fr 1.4fr 1fr;min-height:48px;background:#0C1B26;color:#fff;font-size:13px;font-weight:600;letter-spacing:.04em"><div role="columnheader" style="padding:0 16px;display:flex;align-items:center;font-variant-numeric:tabular-nums">RUTE</div><div role="columnheader" style="padding:0 16px;display:flex;align-items:center;font-variant-numeric:tabular-nums">BERANGKAT</div><div role="columnheader" style="padding:0 16px;display:flex;align-items:center;font-variant-numeric:tabular-nums">TUTUP BOOKING</div><div role="columnheader" style="padding:0 16px;display:flex;align-items:center;font-variant-numeric:tabular-nums">PERKIRAAN TIBA</div><div role="columnheader" style="padding:0 16px;display:flex;align-items:center;font-variant-numeric:tabular-nums">AKSI</div></div><sc-for list="{{ jrows }}" as="r" hint-placeholder-count="8"><div role="row" style="display:grid;grid-template-columns:1.6fr 1fr 1fr 1.4fr 1fr;min-height:60px;border-top:1px solid #E1E6EA;font-size:16px;color:#0C1B26;background:#fff">
+  <div role="cell" style="padding:0 16px;display:flex;align-items:center;font-variant-numeric:tabular-nums;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px"><span style="font-weight:600">{{ r.port }}</span><span style="font-size:13px;color:#5B6770">{{ r.code }} · {{ r.region }}</span></div>
+  <div role="cell" style="padding:0 16px;display:flex;align-items:center;font-variant-numeric:tabular-nums">{{ r.dep }}</div><div role="cell" style="padding:0 16px;display:flex;align-items:center;font-variant-numeric:tabular-nums">{{ r.close }}</div><div role="cell" style="padding:0 16px;display:flex;align-items:center;font-variant-numeric:tabular-nums">{{ r.arr }}</div>
+  <div role="cell" style="padding:0 16px;display:flex;align-items:center;font-variant-numeric:tabular-nums"><a class="lk" href="{{ lk.req }}" style="font-weight:600;font-size:15px;color:#0E6FA6;min-height:44px;display:inline-flex;align-items:center">Minta penawaran</a></div></div></sc-for></div></div>
+  <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><div style="padding:32px;border:1px dashed #5B6770;border-radius:10px;display:flex;flex-direction:column;gap:14px;align-items:flex-start"><strong style="font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:22px;color:#0C1B26">Belum ada keberangkatan untuk pilihan ini</strong><span style="font-size:16px;color:#3A4650">Coba wilayah atau tujuan lain, atau tanyakan langsung ke tim kami.</span><div style="display:flex;flex-wrap:wrap;gap:12px"><button onClick="{{ reset }}" style="min-height:48px;padding:0 24px;border-radius:8px;border:2px solid #0C1B26;background:#fff;color:#0C1B26;font-family:'IBM Plex Sans',system-ui,sans-serif;font-weight:600;font-size:16px;cursor:pointer">Hapus filter</button><a href="https://wa.me/62895326422692?text=Halo%20Haluan%2C%20saya%20ingin%20menanyakan%20jadwal%20keberangkatan." style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;box-sizing:border-box;border-radius:8px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-weight:600;font-size:16px;text-align:center;background:#0E6FA6;color:#fff;border:2px solid #0E6FA6;">Tanya tim kami</a></div></div></sc-if>
+  <sc-if value="{{ more }}" hint-placeholder-val="{{ true }}"><div><button onClick="{{ onMore }}" style="min-height:48px;padding:0 24px;border-radius:8px;border:2px solid #0E6FA6;background:#fff;color:#0E6FA6;font-family:'IBM Plex Sans',system-ui,sans-serif;font-weight:600;font-size:16px;cursor:pointer">Tampilkan lebih banyak</button></div></sc-if>
+</div></div></section>
+<dc-import name="CtaBand" mobile="{{ mobile }}" hint-size="100%,280px"></dc-import>
+<dc-import name="Footer" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mobile":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":2500}}'>
+
+const PORTS=[
+{id:'belawan',n:'Belawan',r:'sumatra',t:'8 sampai 10',tm:[8,10],f:'1x per minggu',rt:'Langsung',dow:[4],bi:false,cut:3,code:'HL-BLW'},
+{id:'palembang',n:'Palembang',r:'sumatra',t:'5 sampai 7',tm:[5,7],f:'1x per minggu',rt:'Langsung',dow:[3],bi:false,cut:3,code:'HL-PLM'},
+{id:'panjang',n:'Panjang',r:'sumatra',t:'3 sampai 4',tm:[3,4],f:'1x per minggu',rt:'Langsung',dow:[2],bi:false,cut:3,code:'HL-PJG'},
+{id:'banjarmasin',n:'Banjarmasin',r:'kalimantan',t:'3 sampai 4',tm:[3,4],f:'2x per minggu',rt:'Langsung',dow:[2,5],bi:false,cut:3,code:'HL-BDJ'},
+{id:'pontianak',n:'Pontianak',r:'kalimantan',t:'4 sampai 5',tm:[4,5],f:'1x per minggu',rt:'Langsung',dow:[1],bi:false,cut:3,code:'HL-PNK'},
+{id:'balikpapan',n:'Balikpapan',r:'kalimantan',t:'4 sampai 5',tm:[4,5],f:'1x per minggu',rt:'Langsung',dow:[3],bi:false,cut:3,code:'HL-BPN'},
+{id:'makassar',n:'Makassar',r:'sulawesi',t:'4 sampai 6',tm:[4,6],f:'2x per minggu',rt:'Langsung',dow:[1,4],bi:false,cut:3,code:'HL-MKS'},
+{id:'kendari',n:'Kendari',r:'sulawesi',t:'7 sampai 9',tm:[7,9],f:'1x per minggu',rt:'Transit Makassar',dow:[5],bi:false,cut:3,code:'HL-KDI'},
+{id:'palu',n:'Palu',r:'sulawesi',t:'8 sampai 10',tm:[8,10],f:'1x per minggu',rt:'Transit Makassar',dow:[2],bi:false,cut:3,code:'HL-PLU'},
+{id:'bitung',n:'Bitung',r:'sulawesi',t:'9 sampai 11',tm:[9,11],f:'2 mingguan',rt:'Transit Makassar',dow:[4],bi:true,cut:4,code:'HL-BIT'},
+{id:'benoa',n:'Benoa',r:'balint',t:'3 sampai 4',tm:[3,4],f:'1x per minggu',rt:'Langsung',dow:[2],bi:false,cut:3,code:'HL-BNO'},
+{id:'lembar',n:'Lembar',r:'balint',t:'4 sampai 5',tm:[4,5],f:'1x per minggu',rt:'Langsung',dow:[3],bi:false,cut:3,code:'HL-LMB'},
+{id:'kupang',n:'Kupang',r:'balint',t:'6 sampai 8',tm:[6,8],f:'2 mingguan',rt:'Transit',dow:[5],bi:true,cut:4,code:'HL-KOE'},
+{id:'ambon',n:'Ambon',r:'malpap',t:'9 sampai 11',tm:[9,11],f:'2 mingguan',rt:'Transit Makassar',dow:[1],bi:true,cut:4,code:'HL-AMQ'},
+{id:'sorong',n:'Sorong',r:'malpap',t:'11 sampai 14',tm:[11,14],f:'2 mingguan',rt:'Transit Makassar',dow:[2],bi:true,cut:4,code:'HL-SOQ'},
+{id:'jayapura',n:'Jayapura',r:'malpap',t:'13 sampai 16',tm:[13,16],f:'2 mingguan',rt:'Transit Makassar',dow:[3],bi:true,cut:4,code:'HL-DJJ'}
+];
+const REGS=[{id:'sumatra',n:'Sumatra'},{id:'kalimantan',n:'Kalimantan'},{id:'sulawesi',n:'Sulawesi'},{id:'balint',n:'Bali dan Nusa Tenggara'},{id:'malpap',n:'Maluku dan Papua'}];
+const REGN={sumatra:'Sumatra',kalimantan:'Kalimantan',sulawesi:'Sulawesi',balint:'Bali dan Nusa Tenggara',malpap:'Maluku dan Papua'};
+const NOSAIL=['2026-12-25','2026-12-31','2027-01-01'];
+const EPOCH=new Date(2026,11,14).getTime();
+const DN=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+const MN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const fmt=(d)=>DN[d.getDay()]+', '+d.getDate()+' '+MN[d.getMonth()];
+const iso=(d)=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addDays=(d,n)=>{const x=new Date(d.getTime());x.setDate(x.getDate()+n);return x;};
+const rng=(a,b)=>a.getMonth()===b.getMonth()?(a.getDate()+' sampai '+b.getDate()+' '+MN[b.getMonth()]):(a.getDate()+' '+MN[a.getMonth()]+' sampai '+b.getDate()+' '+MN[b.getMonth()]);
+const deps=(p,weeks)=>{const out=[];const t0=new Date();t0.setHours(0,0,0,0);for(let i=0;i<weeks*7;i++){const d=addDays(t0,i);if(!p.dow.includes(d.getDay()))continue;if(p.bi){const wk=Math.floor((d.getTime()-EPOCH)/604800000);if(((wk%2)+2)%2!==0)continue;}if(NOSAIL.includes(iso(d)))continue;out.push(d);}return out;};
+const rowOf=(p,d)=>({key:p.code+iso(d),t:d.getTime(),code:p.code,port:p.n,region:REGN[p.r],dep:fmt(d),close:fmt(addDays(d,-p.cut)),arr:rng(addDays(d,p.tm[0]),addDays(d,p.tm[1])),pid:p.id});
+const WA='https://wa.me/62895326422692?text=';
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { region: 'all', dest: 'all', limit: 12 }; }
+  renderVals() {
+    const mobile = !!this.props.mobile;
+    const M = (a, b) => (mobile ? b : a);
+    const lk = { req: M('MintaPenawaran.dc.html','M-MintaPenawaran.dc.html'), net: M('Jaringan.dc.html','M-Jaringan.dc.html'), jad: M('Jadwal.dc.html','M-Jadwal.dc.html'), alat: M('AlatBantu.dc.html','M-AlatBantu.dc.html'), detail: M('Detail.dc.html','M-Detail.dc.html'), lay: 'Layanan.dc.html', tentang: 'Tentang.dc.html', kontak: 'Kontak.dc.html' };
+    lk.home = M('Main.dc.html', 'M-Main1.dc.html');
+    const chipSt = (on) => 'min-height:44px;padding:0 18px;border-radius:999px;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap;box-sizing:border-box;flex:none;' + (on ? 'background:#0C1B26;color:#fff;border:2px solid #0C1B26;' : 'background:#fff;color:#0C1B26;border:2px solid #C8D1D8;');
+
+    const st = this.state;
+    const chips = [{ id: 'all', n: 'Semua' }].concat(REGS).map((c) => ({ n: c.n, st: chipSt(st.region === c.id), on: () => this.setState({ region: c.id, dest: 'all', limit: 12 }) }));
+    let all = [];
+    PORTS.filter((p) => (st.region === 'all' || p.r === st.region) && (st.dest === 'all' || p.id === st.dest)).forEach((p) => deps(p, 4).forEach((d) => all.push(rowOf(p, d))));
+    all.sort((a, b) => a.t - b.t);
+    const nosail = NOSAIL.map((x) => { const d = new Date(x + 'T00:00:00'); return d.getDate() + ' ' + MN[d.getMonth()]; }).join(', ');
+    return { mobile, lk, chips, chipWrap: mobile ? 'nowrap' : 'wrap', nosail, dest: st.dest,
+      onDest: (e) => this.setState({ dest: e.target.value, limit: 12 }), count: all.length, shown: Math.min(st.limit, all.length),
+      jrows: all.slice(0, st.limit), empty: all.length === 0, more: all.length > st.limit,
+      onMore: () => this.setState({ limit: st.limit + 12 }), reset: () => this.setState({ region: 'all', dest: 'all', limit: 12 }) };
+  }
+}
+</script>
+</body>
+</html>

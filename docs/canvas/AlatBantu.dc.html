@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Alat bantu Haluan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{text-decoration:none}
+a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #4FB0E3;outline-offset:2px}
+details>summary{list-style:none;cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+details[open] .fq{transform:rotate(45deg)}
+.fq{transition:transform .2s}
+.card{transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.lk:hover{text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.fq,.card{transition:none}.card:hover{transform:none}}
+</style>
+</helmet>
+<div style="width:100%;background:#fff;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#0C1B26">
+<dc-import name="Header" active="alat" mobile="{{ mobile }}" hint-size="100%,112px"></dc-import>
+<section style="width:100%;background:#F2F5F7;box-sizing:border-box;padding:clamp(36px,4.5vw,64px) 0;font-family:'IBM Plex Sans',system-ui,sans-serif"><div style="width:100%;max-width:1440px;margin:0 auto;box-sizing:border-box;padding:0 clamp(20px,5.5vw,80px);">
+  <div style="font-size:14px;color:#5B6770;margin-bottom:16px"><a class="lk" href="{{ lk.home }}" style="color:#5B6770">Beranda</a> &nbsp;/&nbsp; <span style="color:#0C1B26;font-weight:600">Alat bantu</span></div>
+  <h1 style="margin:0;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-weight:700;font-size:clamp(34px,4.4vw,60px);line-height:1.06;letter-spacing:-0.03em;color:#0C1B26;max-width:900px">Hitung dulu, minta penawaran kemudian.</h1>
+  <p style="margin:16px 0 0;font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:#3A4650;max-width:720px">Kalkulator volume (CBM) dan spesifikasi kontainer. Tanpa harga, tanpa pendaftaran.</p></div></section>
+<section style="width:100%;box-sizing:border-box;background:#fff;padding:clamp(48px,6vw,80px) 0;"><div style="width:100%;max-width:1440px;margin:0 auto;box-sizing:border-box;padding:0 clamp(20px,5.5vw,80px);"><div style="margin-bottom:28px"><div style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;letter-spacing:.04em;color:#0E6FA6;margin-bottom:14px"><span style="width:10px;height:10px;background:#B8402B;display:inline-block"></span>Kalkulator volume (CBM)</div><h2 style="margin:0;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-weight:700;font-size:clamp(28px,3.2vw,44px);line-height:1.12;letter-spacing:-0.02em;color:#0C1B26">Berapa CBM muatan Anda?</h2></div><div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start"><div style="flex:3 1 520px;min-width:0;display:flex;flex-direction:column;gap:16px">
+  <sc-for list="{{ rows }}" as="r" hint-placeholder-count="1"><div style="display:flex;flex-direction:column;gap:12px;padding:16px;border:1px solid #E1E6EA;border-radius:10px;background:#fff">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><strong style="font-size:16px;color:#0C1B26">Muatan {{ r.no }}</strong><button onClick="{{ r.del }}" aria-label="Hapus muatan {{ r.no }}" style="min-height:44px;min-width:44px;border:0;background:transparent;color:#5B6770;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:14px;font-weight:600;cursor:pointer">Hapus</button></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px"><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em;min-width:0">PANJANG (CM)<input type="number" inputmode="decimal" min="0" value="{{ r.l }}" onChange="{{ r.onL }}" placeholder="" style="height:48px;width:100%;box-sizing:border-box;border:1.5px solid #5B6770;border-radius:8px;padding:0 12px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;color:#0C1B26;background:#fff"></label><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em;min-width:0">LEBAR (CM)<input type="number" inputmode="decimal" min="0" value="{{ r.w }}" onChange="{{ r.onW }}" placeholder="" style="height:48px;width:100%;box-sizing:border-box;border:1.5px solid #5B6770;border-radius:8px;padding:0 12px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;color:#0C1B26;background:#fff"></label><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em;min-width:0">TINGGI (CM)<input type="number" inputmode="decimal" min="0" value="{{ r.h }}" onChange="{{ r.onH }}" placeholder="" style="height:48px;width:100%;box-sizing:border-box;border:1.5px solid #5B6770;border-radius:8px;padding:0 12px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;color:#0C1B26;background:#fff"></label><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em;min-width:0">JUMLAH KOLI<input type="number" inputmode="decimal" min="0" value="{{ r.n }}" onChange="{{ r.onN }}" placeholder="" style="height:48px;width:100%;box-sizing:border-box;border:1.5px solid #5B6770;border-radius:8px;padding:0 12px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;color:#0C1B26;background:#fff"></label><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em;min-width:0">BERAT PER KOLI (KG)<input type="number" inputmode="decimal" min="0" value="{{ r.k }}" onChange="{{ r.onK }}" placeholder="opsional" style="height:48px;width:100%;box-sizing:border-box;border:1.5px solid #5B6770;border-radius:8px;padding:0 12px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;color:#0C1B26;background:#fff"></label></div>
+</div></sc-for>
+  <sc-if value="{{ canAdd }}" hint-placeholder-val="{{ true }}"><div><button onClick="{{ add }}" style="min-height:48px;padding:0 20px;border-radius:8px;border:2px solid #0E6FA6;background:#fff;color:#0E6FA6;font-family:'IBM Plex Sans',system-ui,sans-serif;font-weight:600;font-size:16px;cursor:pointer">Tambah baris</button></div></sc-if>
+  <p style="margin:0;font-size:14px;color:#5B6770">Rumus: panjang x lebar x tinggi (cm) dibagi 1.000.000, dikali jumlah koli. Maksimal 5 baris.</p>
+</div><aside style="flex:2 1 340px;min-width:0;align-self:flex-start;border-radius:14px;background:#0C1B26;color:#fff;padding:28px;display:flex;flex-direction:column;gap:18px">
+  <sc-if value="{{ has }}" hint-placeholder-val="{{ true }}">
+  <div style="font-size:13px;font-weight:600;letter-spacing:.04em;color:#C5D0D8">TOTAL VOLUME</div>
+  <div style="font-family:'Schibsted Grotesk',system-ui,sans-serif;font-weight:700;font-size:56px;line-height:1;letter-spacing:-0.03em;color:#4FB0E3;font-variant-numeric:tabular-nums">{{ cbm }} <span style="font-size:24px">CBM</span></div>
+  <div style="font-size:17px;color:#fff;font-variant-numeric:tabular-nums">Total berat: <strong>{{ kg }} kg</strong></div>
+  <div style="display:flex;flex-direction:column;gap:8px"><div style="height:12px;border-radius:6px;background:#22394A;overflow:hidden"><div style="width:{{ pct }}%;height:100%;background:#4FB0E3"></div></div><span style="font-size:14px;color:#C5D0D8">Sekitar {{ pct }}% dari kontainer 20 ft (sekitar 33 CBM).</span></div>
+  <div style="font-size:15px;line-height:1.55;color:#C5D0D8;padding-top:14px;border-top:1px solid #2A4458"><strong style="color:#fff">Catatan W/M:</strong> tarif LCL umumnya memakai angka yang lebih besar antara CBM dan ton (1 CBM dianggap setara 1 ton). Hasil Anda ditagih sebagai <strong style="color:#fff">{{ billed }}</strong>.</div>
+  <sc-if value="{{ hasAdvice }}" hint-placeholder-val="{{ false }}"><div style="font-size:15px;line-height:1.55;color:#fff;padding:12px 14px;border-radius:8px;background:#16303F">{{ advice }}</div></sc-if>
+  <a href="{{ lk.req }}" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;box-sizing:border-box;border-radius:8px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-weight:600;font-size:16px;text-align:center;background:#fff;color:#0C1B26;border:2px solid #fff;">Minta penawaran LCL {{ cbm }} CBM</a>
+  </sc-if>
+  <sc-if value="{{ none }}" hint-placeholder-val="{{ false }}"><div style="font-family:'Schibsted Grotesk',system-ui,sans-serif;font-weight:700;font-size:24px;color:#fff">Hasil tampil di sini.</div><div style="font-size:16px;line-height:1.55;color:#C5D0D8">Isi panjang, lebar, tinggi, dan jumlah koli untuk melihat total CBM dan berat.</div></sc-if>
+  <div style="font-size:13px;color:#C5D0D8">Tidak ada harga di kalkulator. Harga dirinci di penawaran.</div>
+</aside></div></div></section>
+<section style="width:100%;box-sizing:border-box;background:#F2F5F7;padding:clamp(48px,6vw,80px) 0;"><div style="width:100%;max-width:1440px;margin:0 auto;box-sizing:border-box;padding:0 clamp(20px,5.5vw,80px);"><div style="margin-bottom:28px"><div style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;letter-spacing:.04em;color:#0E6FA6;margin-bottom:14px"><span style="width:10px;height:10px;background:#B8402B;display:inline-block"></span>Spesifikasi kontainer</div><h2 style="margin:0;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-weight:700;font-size:clamp(28px,3.2vw,44px);line-height:1.12;letter-spacing:-0.02em;color:#0C1B26">Tiga tipe kontainer umum.</h2></div><div style="display:flex;flex-direction:column;gap:16px"><div style="overflow-x:auto;border:1px solid #E1E6EA;border-radius:10px;background:#fff"><table style="width:100%;min-width:720px;border-collapse:collapse;color:#0C1B26"><thead><tr style="background:#F2F5F7"><th style="padding:14px 16px;text-align:left;font-size:15px;border-top:1px solid #E1E6EA;font-variant-numeric:tabular-nums;border-top:0;font-weight:600">Tipe</th><th style="padding:14px 16px;text-align:left;font-size:15px;border-top:1px solid #E1E6EA;font-variant-numeric:tabular-nums;border-top:0;font-weight:600">Ukuran dalam (P x L x T)</th><th style="padding:14px 16px;text-align:left;font-size:15px;border-top:1px solid #E1E6EA;font-variant-numeric:tabular-nums;border-top:0;font-weight:600">Volume</th><th style="padding:14px 16px;text-align:left;font-size:15px;border-top:1px solid #E1E6EA;font-variant-numeric:tabular-nums;border-top:0;font-weight:600">Muatan maksimal</th><th style="padding:14px 16px;text-align:left;font-size:15px;border-top:1px solid #E1E6EA;font-variant-numeric:tabular-nums;border-top:0;font-weight:600">Catatan</th></tr></thead><tbody><tr><td style="padding:14px 16px;text-align:left;font-size:15px;border-top:1px solid #E1E6EA;font-variant-numeric:tabular-nums;font-weight:600">20 ft</td><td style="padding:14px 16px;text-align:left;font-size:15px;border-top:1px solid #E1E6EA;font-variant-numeric:tabular-nums">sekitar 5,89 x 2,35 x 2,36 m</td><td style="padding:14px 16px;text-align:left;font-size:15px;border-top:1px solid #E1E6EA;font-variant-numeric:tabular-nums">sekitar 33 m3</td><td style="padding:14px 16px;text-align:left;font-size:15px;border-top:1px solid #E1E6EA;font-variant-numeric:tabular-nums">21,7 sampai 28,2 ton</td><td style="padding:14px 16px;text-align:left;font-size:15px;border-top:1px solid #E1E6EA;font-variant-numeric:tabular-nums;color:#5B6770">Bervariasi per pelayaran</td></tr><tr><td style="padding:14px 16px;text-align:left;font-size:15px;border-top:1px solid #E1E6EA;font-variant-numeric:tabular-nums;font-weight:600">40 ft</td><td style="padding:14px 16px;text-align:left;font-size:15px;border-top:1px solid #E1E6EA;font-variant-numeric:tabular-nums">sekitar 12,03 x 2,35 x 2,39 m</td><td style="padding:14px 16px;text-align:left;font-size:15px;border-top:1px solid #E1E6EA;font-variant-numeric:tabular-nums">66 sampai 68 m3</td><td style="padding:14px 16px;text-align:left;font-size:15px;border-top:1px solid #E1E6EA;font-variant-numeric:tabular-nums">sekitar 26,5 ton</td><td style="padding:14px 16px;text-align:left;font-size:15px;border-top:1px solid #E1E6EA;font-variant-numeric:tabular-nums;color:#5B6770">Bervariasi per pelayaran</td></tr><tr><td style="padding:14px 16px;text-align:left;font-size:15px;border-top:1px solid #E1E6EA;font-variant-numeric:tabular-nums;font-weight:600">40 ft HC</td><td style="padding:14px 16px;text-align:left;font-size:15px;border-top:1px solid #E1E6EA;font-variant-numeric:tabular-nums">sekitar 12,02 x 2,35 x 2,70 m</td><td style="padding:14px 16px;text-align:left;font-size:15px;border-top:1px solid #E1E6EA;font-variant-numeric:tabular-nums">76 m3</td><td style="padding:14px 16px;text-align:left;font-size:15px;border-top:1px solid #E1E6EA;font-variant-numeric:tabular-nums">sekitar 26,5 ton</td><td style="padding:14px 16px;text-align:left;font-size:15px;border-top:1px solid #E1E6EA;font-variant-numeric:tabular-nums;color:#5B6770">Bervariasi per pelayaran</td></tr></tbody></table></div><p style="margin:0;font-size:14px;color:#5B6770">Angka patokan umum dari beberapa penyedia, berbeda tipis antar pemilik dan pabrikan. Bervariasi per pelayaran dan pemilik kontainer.</p></div></div></section>
+<dc-import name="CtaBand" mobile="{{ mobile }}" hint-size="100%,280px"></dc-import>
+<dc-import name="Footer" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mobile":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":2600}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { rows: [{ l: '60', w: '50', h: '40', n: '50', k: '25' }] }; }
+  renderVals() {
+    const mobile = !!this.props.mobile;
+    const M = (a, b) => (mobile ? b : a);
+    const lk = { req: M('MintaPenawaran.dc.html','M-MintaPenawaran.dc.html'), net: M('Jaringan.dc.html','M-Jaringan.dc.html'), jad: M('Jadwal.dc.html','M-Jadwal.dc.html'), alat: M('AlatBantu.dc.html','M-AlatBantu.dc.html'), detail: M('Detail.dc.html','M-Detail.dc.html'), lay: 'Layanan.dc.html', tentang: 'Tentang.dc.html', kontak: 'Kontak.dc.html' };
+    lk.home = M('Main.dc.html', 'M-Main1.dc.html');
+    const rows = this.state.rows;
+    const set = (i, key, v) => this.setState({ rows: rows.map((r, j) => (j === i ? { ...r, [key]: v } : r)) });
+    const num = (x) => { const v = parseFloat(String(x).replace(',', '.')); return isFinite(v) && v > 0 ? v : 0; };
+    let cbm = 0, kg = 0;
+    rows.forEach((r) => { cbm += (num(r.l) * num(r.w) * num(r.h) / 1000000) * num(r.n); kg += num(r.k) * num(r.n); });
+    const fm = (v, d) => v.toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const has = cbm > 0;
+    const ton = kg / 1000;
+    const billed = has ? (ton > cbm ? fm(ton, 1) + ' ton' : fm(cbm, 1) + ' CBM') : '';
+    const pct = Math.min(100, Math.round((cbm / 33) * 100));
+    let advice = '';
+    if (cbm > 33) advice = 'Volume melewati kapasitas sekitar satu kontainer 20 ft. Bandingkan dengan FCL 20 ft atau 40 ft, atau tanya tim kami.';
+    else if (cbm >= 12) advice = 'Mulai belasan CBM, FCL 20 ft biasanya layak dibandingkan. Ini patokan umum, bukan janji.';
+    const rowsOut = rows.map((r, i) => ({ ...r, no: i + 1,
+      onL: (e) => set(i, 'l', e.target.value), onW: (e) => set(i, 'w', e.target.value), onH: (e) => set(i, 'h', e.target.value), onN: (e) => set(i, 'n', e.target.value), onK: (e) => set(i, 'k', e.target.value),
+      del: () => this.setState({ rows: rows.length > 1 ? rows.filter((_, j) => j !== i) : [{ l: '', w: '', h: '', n: '', k: '' }] }) }));
+    return { mobile, lk, rows: rowsOut, canAdd: rows.length < 5, add: () => this.setState({ rows: rows.concat([{ l: '', w: '', h: '', n: '', k: '' }]) }),
+      has, none: !has, cbm: fm(cbm, 1), kg: fm(kg, 0), pct, billed, advice, hasAdvice: advice !== '' };
+  }
+}
+</script>
+</body>
+</html>

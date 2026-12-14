@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Header Haluan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{text-decoration:none}
+.lk:hover{opacity:.7}
+</style>
+</helmet>
+<div style="width:100%;font-family:'IBM Plex Sans',system-ui,sans-serif;background:#fff">
+<sc-if value="{{ desktop }}" hint-placeholder-val="{{ true }}">
+<div style="height:36px;box-sizing:border-box;padding:0 clamp(20px,5.5vw,80px);background:#0C1B26;color:#C5D0D8;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+  <span>WhatsApp +62 895-3264-22692 &nbsp;·&nbsp; Senin sampai Sabtu, 07.00 sampai 22.00 WIB</span>
+  <a href="Kontak.dc.html" style="color:#4FB0E3;font-weight:500">Tanya status kiriman</a>
+</div>
+<div style="height:76px;box-sizing:border-box;padding:0 clamp(20px,5.5vw,80px);display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid #E1E6EA">
+  <a href="Main.dc.html" style="display:flex;align-items:center;gap:12px;color:#0C1B26"><span style="width:38px;height:38px;border-radius:9px;background:#0E6FA6;display:inline-flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 15.5h19l-2.6 4.2H5.1z" fill="#fff"/><rect x="5.5" y="9.5" width="4.2" height="5" fill="#fff"/><rect x="10.4" y="9.5" width="4.2" height="5" fill="#fff"/><rect x="10.4" y="4.2" width="4.2" height="4.5" fill="#fff"/><rect x="15.3" y="11.5" width="3.4" height="3" fill="#fff"/></svg></span><span style="font-family:'Schibsted Grotesk',system-ui,sans-serif;font-weight:700;font-size:26px;letter-spacing:-0.02em">Haluan</span></a>
+  <nav style="display:flex;align-items:center;gap:28px;font-size:16px;font-weight:500"><a class="lk" href="Main.dc.html" style="color:#0C1B26;padding:8px 0;border-bottom:3px solid {{a0}}">Beranda</a><a class="lk" href="Layanan.dc.html" style="color:#0C1B26;padding:8px 0;border-bottom:3px solid {{a1}}">Layanan</a><a class="lk" href="Jaringan.dc.html" style="color:#0C1B26;padding:8px 0;border-bottom:3px solid {{a2}}">Jaringan</a><a class="lk" href="Jadwal.dc.html" style="color:#0C1B26;padding:8px 0;border-bottom:3px solid {{a3}}">Jadwal</a><a class="lk" href="AlatBantu.dc.html" style="color:#0C1B26;padding:8px 0;border-bottom:3px solid {{a4}}">Alat bantu</a><a class="lk" href="Tentang.dc.html" style="color:#0C1B26;padding:8px 0;border-bottom:3px solid {{a5}}">Tentang</a><a class="lk" href="Kontak.dc.html" style="color:#0C1B26;padding:8px 0;border-bottom:3px solid {{a6}}">Kontak</a></nav>
+  <a href="MintaPenawaran.dc.html" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;box-sizing:border-box;border-radius:8px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-weight:600;font-size:16px;text-align:center;background:#0E6FA6;color:#fff;border:2px solid #0E6FA6;min-height:44px;padding:0 20px">Minta penawaran</a>
+</div>
+</sc-if>
+<sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+<div style="height:64px;box-sizing:border-box;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #E1E6EA">
+  <a href="M-Main1.dc.html" style="display:flex;align-items:center;gap:10px;color:#0C1B26"><span style="width:38px;height:38px;border-radius:9px;background:#0E6FA6;display:inline-flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 15.5h19l-2.6 4.2H5.1z" fill="#fff"/><rect x="5.5" y="9.5" width="4.2" height="5" fill="#fff"/><rect x="10.4" y="9.5" width="4.2" height="5" fill="#fff"/><rect x="10.4" y="4.2" width="4.2" height="4.5" fill="#fff"/><rect x="15.3" y="11.5" width="3.4" height="3" fill="#fff"/></svg></span><span style="font-family:'Schibsted Grotesk',system-ui,sans-serif;font-weight:700;font-size:24px;letter-spacing:-0.02em">Haluan</span></a>
+  <div style="display:flex;align-items:center;gap:8px">
+    <a href="M-MintaPenawaran.dc.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:#0E6FA6;color:#fff;font-weight:600;font-size:15px;box-sizing:border-box">Minta penawaran</a>
+    <button aria-label="Buka menu" style="width:44px;height:44px;border:1px solid #E1E6EA;border-radius:8px;background:#fff;display:inline-flex;align-items:center;justify-content:center;padding:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0C1B26" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mobile":{"editor":"boolean","default":false},"active":{"editor":"enum","options":["beranda","layanan","jaringan","jadwal","alat","tentang","kontak","none"],"default":"none"},"$preview":{"width":1440,"height":112}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const mobile = !!this.props.mobile;
+    const act = this.props.active ?? 'none';
+    const m = (k) => (act === k ? '#0E6FA6' : 'transparent');
+    return { desktop: !mobile, isMobile: mobile, a0: m('beranda'), a1: m('layanan'), a2: m('jaringan'), a3: m('jadwal'), a4: m('alat'), a5: m('tentang'), a6: m('kontak') };
+  }
+}
+</script>
+</body>
+</html>

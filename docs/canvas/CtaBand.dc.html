@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>CTA penutup Haluan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{text-decoration:none}
+</style>
+</helmet>
+<section style="width:100%;box-sizing:border-box;background:#0C1B26;font-family:'IBM Plex Sans',system-ui,sans-serif;padding:clamp(48px,6vw,80px) clamp(20px,5.5vw,80px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px">
+  <div style="flex:1 1 420px;min-width:0">
+    <h2 style="margin:0;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-weight:700;font-size:clamp(28px,3.4vw,46px);line-height:1.12;letter-spacing:-0.02em;color:#fff">Ceritakan muatan Anda, kami hitung rutenya.</h2>
+    <p style="margin:14px 0 0;font-size:18px;line-height:1.6;color:#C5D0D8">Harga dirinci di penawaran. Tim kami membalas lewat WhatsApp.</p>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:12px">
+    <a href="{{ cta }}" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;box-sizing:border-box;border-radius:8px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-weight:600;font-size:16px;text-align:center;background:#fff;color:#0C1B26;border:2px solid #fff;">Minta penawaran</a>
+    <a href="https://wa.me/62895326422692?text=Halo%20Haluan%2C%20saya%20ingin%20bertanya%20soal%20pengiriman." style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;box-sizing:border-box;border-radius:8px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-weight:600;font-size:16px;text-align:center;background:transparent;color:#fff;border:2px solid #fff;">Chat WhatsApp</a>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mobile":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":280}}'>
+class Component extends DCLogic {
+  renderVals() { return { cta: this.props.mobile ? 'M-MintaPenawaran.dc.html' : 'MintaPenawaran.dc.html' }; }
+}
+</script>
+</body>
+</html>

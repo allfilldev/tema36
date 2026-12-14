@@ -1,0 +1,323 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-14T09:00:00Z"
+ },
+ "title": "Haluan · Tema Compro Pelayaran",
+ "launch": {
+  "view": "canvas",
+  "page": "awal"
+ },
+ "pages": [
+  {
+   "id": "awal",
+   "name": "Awal: tiga hero"
+  },
+  {
+   "id": "haluan",
+   "name": "Haluan desktop"
+  },
+  {
+   "id": "hp",
+   "name": "Haluan HP"
+  }
+ ],
+ "boards": {
+  "HeroA.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 780,
+   "title": "Hero A Foto Penuh",
+   "page": "awal",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "HeroB.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 780,
+   "title": "Hero B Bidang Terpisah",
+   "page": "awal",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "HeroC.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 780,
+   "title": "Hero C Dermaga Gelap",
+   "page": "awal",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Header.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 112,
+   "title": "Header",
+   "page": "haluan"
+  },
+  "Footer.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 440,
+   "title": "Footer",
+   "page": "haluan"
+  },
+  "CtaBand.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 300,
+   "title": "CTA penutup",
+   "page": "haluan"
+  },
+  "Main.dc.html": {
+   "x": 0,
+   "y": 820,
+   "w": 1440,
+   "h": 5700,
+   "title": "Beranda atas",
+   "page": "haluan",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Beranda2.dc.html": {
+   "x": 1520,
+   "y": 820,
+   "w": 1440,
+   "h": 3100,
+   "title": "Beranda bawah",
+   "page": "haluan",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Layanan.dc.html": {
+   "x": 3040,
+   "y": 820,
+   "w": 1440,
+   "h": 3100,
+   "title": "Layanan",
+   "page": "haluan",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Detail.dc.html": {
+   "x": 4560,
+   "y": 820,
+   "w": 1440,
+   "h": 3600,
+   "title": "Detail layanan",
+   "page": "haluan",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Jaringan.dc.html": {
+   "x": 6080,
+   "y": 820,
+   "w": 1440,
+   "h": 3300,
+   "title": "Jaringan",
+   "page": "haluan",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Jadwal.dc.html": {
+   "x": 0,
+   "y": 6640,
+   "w": 1440,
+   "h": 2500,
+   "title": "Jadwal",
+   "page": "haluan",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AlatBantu.dc.html": {
+   "x": 1520,
+   "y": 6640,
+   "w": 1440,
+   "h": 2600,
+   "title": "Alat bantu",
+   "page": "haluan",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Tentang.dc.html": {
+   "x": 3040,
+   "y": 6640,
+   "w": 1440,
+   "h": 4100,
+   "title": "Tentang",
+   "page": "haluan",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MintaPenawaran.dc.html": {
+   "x": 4560,
+   "y": 6640,
+   "w": 1440,
+   "h": 2100,
+   "title": "Minta penawaran",
+   "page": "haluan",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Kontak.dc.html": {
+   "x": 6080,
+   "y": 6640,
+   "w": 1440,
+   "h": 2800,
+   "title": "Kontak",
+   "page": "haluan",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "M-Main1.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 5200,
+   "title": "HP Beranda 1",
+   "page": "hp",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "M-Main2.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 5000,
+   "title": "HP Beranda 2",
+   "page": "hp",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "M-Main3.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 6000,
+   "title": "HP Beranda 3",
+   "page": "hp",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "M-Detail.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 6200,
+   "title": "HP Detail layanan",
+   "page": "hp",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "M-Jaringan.dc.html": {
+   "x": 0,
+   "y": 6320,
+   "w": 390,
+   "h": 7400,
+   "title": "HP Jaringan",
+   "page": "hp",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "M-Jadwal.dc.html": {
+   "x": 470,
+   "y": 6320,
+   "w": 390,
+   "h": 3700,
+   "title": "HP Jadwal",
+   "page": "hp",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "M-AlatBantu.dc.html": {
+   "x": 940,
+   "y": 6320,
+   "w": 390,
+   "h": 4100,
+   "title": "HP Alat bantu",
+   "page": "hp",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "M-MintaPenawaran.dc.html": {
+   "x": 1410,
+   "y": 6320,
+   "w": 390,
+   "h": 3400,
+   "title": "HP Minta penawaran",
+   "page": "hp",
+   "expand": "fill",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "HeroA.dc.html",
+  "HeroB.dc.html",
+  "HeroC.dc.html",
+  "Header.dc.html",
+  "Footer.dc.html",
+  "CtaBand.dc.html",
+  "Beranda2.dc.html",
+  "Layanan.dc.html",
+  "Detail.dc.html",
+  "Jaringan.dc.html",
+  "Jadwal.dc.html",
+  "AlatBantu.dc.html",
+  "Tentang.dc.html",
+  "MintaPenawaran.dc.html",
+  "Kontak.dc.html",
+  "M-Main1.dc.html",
+  "M-Main2.dc.html",
+  "M-Main3.dc.html",
+  "M-Detail.dc.html",
+  "M-Jaringan.dc.html",
+  "M-Jadwal.dc.html",
+  "M-AlatBantu.dc.html",
+  "M-MintaPenawaran.dc.html"
+ ],
+ "notes": {
+  "t-awal": {
+   "x": 0,
+   "y": -260,
+   "text": "Tiga varian hero",
+   "kind": "title1",
+   "maxW": 4560,
+   "page": "awal"
+  },
+  "t-haluan0": {
+   "x": 0,
+   "y": -260,
+   "text": "Komponen",
+   "kind": "title1",
+   "maxW": 4560,
+   "page": "haluan"
+  },
+  "t-haluan1": {
+   "x": 0,
+   "y": 560,
+   "text": "Haluan desktop 1440",
+   "kind": "title1",
+   "maxW": 7600,
+   "page": "haluan"
+  },
+  "t-hp": {
+   "x": 0,
+   "y": -260,
+   "text": "Versi HP 390",
+   "kind": "title1",
+   "maxW": 4560,
+   "page": "hp"
+  }
+ },
+ "designSystems": []
+}

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Minta penawaran Haluan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{text-decoration:none}
+a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #4FB0E3;outline-offset:2px}
+details>summary{list-style:none;cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+details[open] .fq{transform:rotate(45deg)}
+.fq{transition:transform .2s}
+.card{transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.lk:hover{text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.fq,.card{transition:none}.card:hover{transform:none}}
+</style>
+</helmet>
+<div style="width:100%;background:#fff;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#0C1B26">
+<dc-import name="Header" active="none" mobile="{{ mobile }}" hint-size="100%,112px"></dc-import>
+<section style="width:100%;background:#F2F5F7;box-sizing:border-box;padding:clamp(36px,4.5vw,64px) 0;font-family:'IBM Plex Sans',system-ui,sans-serif"><div style="width:100%;max-width:1440px;margin:0 auto;box-sizing:border-box;padding:0 clamp(20px,5.5vw,80px);">
+  <div style="font-size:14px;color:#5B6770;margin-bottom:16px"><a class="lk" href="{{ lk.home }}" style="color:#5B6770">Beranda</a> &nbsp;/&nbsp; <span style="color:#0C1B26;font-weight:600">Minta penawaran</span></div>
+  <h1 style="margin:0;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-weight:700;font-size:clamp(34px,4.4vw,60px);line-height:1.06;letter-spacing:-0.03em;color:#0C1B26;max-width:900px">Ceritakan muatan Anda, kami hitung rutenya.</h1>
+  <p style="margin:16px 0 0;font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:#3A4650;max-width:720px">Tiga langkah singkat. Hasilnya pesan WhatsApp yang sudah terisi.</p></div></section>
+<section style="width:100%;box-sizing:border-box;background:#fff;padding:clamp(48px,6vw,80px) 0;"><div style="width:100%;max-width:1440px;margin:0 auto;box-sizing:border-box;padding:0 clamp(20px,5.5vw,80px);"><div style="display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,56px);align-items:flex-start">
+  <div style="flex:2 1 560px;min-width:0;display:flex;flex-direction:column;gap:28px;border:1px solid #E1E6EA;border-radius:14px;padding:clamp(20px,3vw,40px)"><ol style="margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 24px"><sc-for list="{{ steps }}" as="t" hint-placeholder-count="4"><li style="display:flex;align-items:center;gap:10px;min-height:44px"><span style="{{ t.dot }}">{{ t.i }}</span><span style="{{ t.lb }}">{{ t.n }}</span></li></sc-for></ol><sc-if value="{{ s1 }}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;gap:22px">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em;min-width:0">PELABUHAN ASAL<select value="{{ v.asal }}" onChange="{{ on.asal }}" style="height:48px;width:100%;box-sizing:border-box;border:1.5px solid #5B6770;border-radius:8px;padding:0 12px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;color:#0C1B26;background:#fff"><option value="semarang">Semarang (Tanjung Emas)</option><option value="lain">Pelabuhan lain</option></select></label>
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em;min-width:0">PELABUHAN TUJUAN<select value="{{ v.tujuan }}" onChange="{{ on.tujuan }}" style="height:48px;width:100%;box-sizing:border-box;border:1.5px solid #5B6770;border-radius:8px;padding:0 12px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;color:#0C1B26;background:#fff"><option value="">Pilih tujuan</option><optgroup label="Sumatra"><option value="belawan">Belawan</option><option value="palembang">Palembang</option><option value="panjang">Panjang</option></optgroup><optgroup label="Kalimantan"><option value="banjarmasin">Banjarmasin</option><option value="pontianak">Pontianak</option><option value="balikpapan">Balikpapan</option></optgroup><optgroup label="Sulawesi"><option value="makassar">Makassar</option><option value="kendari">Kendari</option><option value="palu">Palu</option><option value="bitung">Bitung</option></optgroup><optgroup label="Bali dan Nusa Tenggara"><option value="benoa">Benoa</option><option value="lembar">Lembar</option><option value="kupang">Kupang</option></optgroup><optgroup label="Maluku dan Papua"><option value="ambon">Ambon</option><option value="sorong">Sorong</option><option value="jayapura">Jayapura</option></optgroup><optgroup label="Lainnya"><option value="luar">Luar negeri</option><option value="lain">Pelabuhan lain</option></optgroup></select></label></div>
+  <sc-if value="{{ asalLain }}" hint-placeholder-val="{{ false }}"><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em;min-width:0">PELABUHAN ASAL (TEKS BEBAS)<input type="text" value="{{ v.asalTeks }}" onChange="{{ on.asalTeks }}" placeholder="Contoh: Surabaya" style="height:48px;width:100%;box-sizing:border-box;border:1.5px solid #5B6770;border-radius:8px;padding:0 12px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;color:#0C1B26;background:#fff" ></label></sc-if>
+  <sc-if value="{{ tujLuar }}" hint-placeholder-val="{{ false }}"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px"><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em;min-width:0">NEGARA TUJUAN<input type="text" value="{{ v.negara }}" onChange="{{ on.negara }}" placeholder="Contoh: Singapura" style="height:48px;width:100%;box-sizing:border-box;border:1.5px solid #5B6770;border-radius:8px;padding:0 12px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;color:#0C1B26;background:#fff" ></label><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em;min-width:0">PELABUHAN TUJUAN<input type="text" value="{{ v.pelLuar }}" onChange="{{ on.pelLuar }}" placeholder="Contoh: Singapore" style="height:48px;width:100%;box-sizing:border-box;border:1.5px solid #5B6770;border-radius:8px;padding:0 12px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;color:#0C1B26;background:#fff" ></label></div><div style="padding:12px 14px;border-radius:8px;background:#F2F5F7;font-size:15px;line-height:1.55;color:#0C1B26;border:1px solid #E1E6EA">Pelayaran internasional kami jalankan lewat mitra.</div></sc-if>
+  <sc-if value="{{ tujLain }}" hint-placeholder-val="{{ false }}"><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em;min-width:0">PELABUHAN TUJUAN (TEKS BEBAS)<input type="text" value="{{ v.tujTeks }}" onChange="{{ on.tujTeks }}" placeholder="Contoh: Gorontalo" style="height:48px;width:100%;box-sizing:border-box;border:1.5px solid #5B6770;border-radius:8px;padding:0 12px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;color:#0C1B26;background:#fff" ></label></sc-if>
+  <sc-if value="{{ tujTransit }}" hint-placeholder-val="{{ false }}"><div style="padding:12px 14px;border-radius:8px;background:#F2F5F7;font-size:15px;line-height:1.55;color:#0C1B26;border:1px solid #E1E6EA">{{ tujTransitMsg }}</div></sc-if>
+  <div style="display:flex;flex-direction:column;gap:10px"><span style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em;min-width:0">JENIS LAYANAN</span><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px"><sc-for list="{{ svcs }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.on }}" aria-pressed="{{ c.sel }}" style="{{ c.st }}"><span style="font-weight:600;font-size:16px;line-height:1.35;text-align:left">{{ c.n }}</span><span style="font-size:12px;font-weight:600;color:#0E6FA6;opacity:{{ c.o }}">Dipilih</span></button></sc-for></div></div>
+</div></sc-if><sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:22px">
+  <div style="display:flex;flex-direction:column;gap:10px"><span style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em;min-width:0">JENIS MUATAN</span><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px"><sc-for list="{{ muatans }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.on }}" aria-pressed="{{ c.sel }}" style="{{ c.st }}"><span style="font-weight:600;font-size:16px;line-height:1.35;text-align:left">{{ c.n }}</span><span style="font-size:12px;font-weight:600;color:#0E6FA6;opacity:{{ c.o }}">Dipilih</span></button></sc-for></div></div>
+  <sc-if value="{{ isFcl }}" hint-placeholder-val="{{ true }}"><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em;min-width:0">JUMLAH KONTAINER<input type="number" value="{{ v.jumlah }}" onChange="{{ on.jumlah }}" placeholder="2" style="height:48px;width:100%;box-sizing:border-box;border:1.5px solid #5B6770;border-radius:8px;padding:0 12px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;color:#0C1B26;background:#fff" min="1"></label></sc-if>
+  <sc-if value="{{ isLcl }}" hint-placeholder-val="{{ false }}"><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em;min-width:0">VOLUME (CBM)<input type="number" value="{{ v.cbm }}" onChange="{{ on.cbm }}" placeholder="6" style="height:48px;width:100%;box-sizing:border-box;border:1.5px solid #5B6770;border-radius:8px;padding:0 12px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;color:#0C1B26;background:#fff" min="0"></label></sc-if>
+  <sc-if value="{{ isProject }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:16px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px"><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em;min-width:0">JENIS KARGO<input type="text" value="{{ v.pkJenis }}" onChange="{{ on.pkJenis }}" placeholder="Contoh: ekskavator" style="height:48px;width:100%;box-sizing:border-box;border:1.5px solid #5B6770;border-radius:8px;padding:0 12px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;color:#0C1B26;background:#fff" ></label><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em;min-width:0">JUMLAH UNIT<input type="number" value="{{ v.pkUnit }}" onChange="{{ on.pkUnit }}" placeholder="1" style="height:48px;width:100%;box-sizing:border-box;border:1.5px solid #5B6770;border-radius:8px;padding:0 12px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;color:#0C1B26;background:#fff" min="1"></label><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em;min-width:0">DIMENSI PER UNIT (P x L x T, M)<input type="text" value="{{ v.pkDim }}" onChange="{{ on.pkDim }}" placeholder="Contoh: 9 x 3 x 3" style="height:48px;width:100%;box-sizing:border-box;border:1.5px solid #5B6770;border-radius:8px;padding:0 12px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;color:#0C1B26;background:#fff" ></label><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em;min-width:0">BERAT PER UNIT (TON)<input type="number" value="{{ v.pkBerat }}" onChange="{{ on.pkBerat }}" placeholder="30" style="height:48px;width:100%;box-sizing:border-box;border:1.5px solid #5B6770;border-radius:8px;padding:0 12px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;color:#0C1B26;background:#fff" min="0"></label></div>
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em;min-width:0">PERLU ALAT BONGKAR DI TUJUAN?<select value="{{ v.pkAlat }}" onChange="{{ on.pkAlat }}" style="height:48px;width:100%;box-sizing:border-box;border:1.5px solid #5B6770;border-radius:8px;padding:0 12px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;color:#0C1B26;background:#fff"><option value="belum">Belum tahu</option><option value="ya">Ya</option><option value="tidak">Tidak</option></select></label>
+    <label style="display:flex;gap:10px;align-items:center;font-size:15px;color:#0C1B26;min-height:44px"><input type="checkbox" checked="{{ v.pkEst }}" onChange="{{ on.pkEst }}" style="width:22px;height:22px;accent-color:#0E6FA6"> Dimensi belum final, ini estimasi</label></div></sc-if>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px"><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em;min-width:0">KOMODITAS<input type="text" value="{{ v.komoditas }}" onChange="{{ on.komoditas }}" placeholder="Contoh: bahan bangunan" style="height:48px;width:100%;box-sizing:border-box;border:1.5px solid #5B6770;border-radius:8px;padding:0 12px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;color:#0C1B26;background:#fff" ></label><sc-if value="{{ notProject }}" hint-placeholder-val="{{ true }}"><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em;min-width:0">{{ beratLabel }}<input type="number" value="{{ v.berat }}" onChange="{{ on.berat }}" placeholder="22000" style="height:48px;width:100%;box-sizing:border-box;border:1.5px solid #5B6770;border-radius:8px;padding:0 12px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;color:#0C1B26;background:#fff" min="0"></label></sc-if><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em;min-width:0">PERKIRAAN TANGGAL MUAT<input type="date" value="{{ v.tanggal }}" onChange="{{ on.tanggal }}" placeholder="" style="height:48px;width:100%;box-sizing:border-box;border:1.5px solid #5B6770;border-radius:8px;padding:0 12px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;color:#0C1B26;background:#fff" min="{{ today }}"></label></div>
+  <sc-if value="{{ hasWarn }}" hint-placeholder-val="{{ false }}"><div style="padding:12px 14px;border-radius:8px;background:#F2F5F7;font-size:15px;line-height:1.55;color:#0C1B26;border:1px solid #E1E6EA">{{ warn }}</div></sc-if>
+</div></sc-if><sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:22px">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px"><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em;min-width:0">PERLU TRUCKING?<select value="{{ v.trucking }}" onChange="{{ on.trucking }}" style="height:48px;width:100%;box-sizing:border-box;border:1.5px solid #5B6770;border-radius:8px;padding:0 12px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;color:#0C1B26;background:#fff"><option value="belum">Belum tahu</option><option value="ya">Ya</option><option value="tidak">Tidak</option></select></label><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em;min-width:0">PERLU CUSTOMS CLEARANCE?<select value="{{ v.customs }}" onChange="{{ on.customs }}" style="height:48px;width:100%;box-sizing:border-box;border:1.5px solid #5B6770;border-radius:8px;padding:0 12px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;color:#0C1B26;background:#fff"><option value="belum">Belum tahu</option><option value="ya">Ya</option><option value="tidak">Tidak</option></select></label></div>
+  <sc-if value="{{ customsHint }}" hint-placeholder-val="{{ false }}"><div style="padding:12px 14px;border-radius:8px;background:#F2F5F7;font-size:15px;line-height:1.55;color:#0C1B26;border:1px solid #E1E6EA">Anda belum perlu menyiapkan semua dokumen, kami bantu setelah pesan terkirim.</div></sc-if>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px"><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em;min-width:0">NAMA PERUSAHAAN<input type="text" value="{{ v.perusahaan }}" onChange="{{ on.perusahaan }}" placeholder="PT Contoh Distributor" style="height:48px;width:100%;box-sizing:border-box;border:1.5px solid #5B6770;border-radius:8px;padding:0 12px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;color:#0C1B26;background:#fff" ></label><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em;min-width:0">NAMA PIC<input type="text" value="{{ v.pic }}" onChange="{{ on.pic }}" placeholder="Dimas" style="height:48px;width:100%;box-sizing:border-box;border:1.5px solid #5B6770;border-radius:8px;padding:0 12px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;color:#0C1B26;background:#fff" ></label><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em;min-width:0">NOMOR WHATSAPP<input type="tel" value="{{ v.wa }}" onChange="{{ on.wa }}" placeholder="08xx-xxxx-xxxx" style="height:48px;width:100%;box-sizing:border-box;border:1.5px solid #5B6770;border-radius:8px;padding:0 12px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;color:#0C1B26;background:#fff" ></label></div>
+  <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em;min-width:0">CATATAN (OPSIONAL)<textarea value="{{ v.catatan }}" onChange="{{ on.catatan }}" rows="3" style="height:48px;width:100%;box-sizing:border-box;border:1.5px solid #5B6770;border-radius:8px;padding:0 12px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;color:#0C1B26;background:#fff;height:auto;padding:12px;font-family:'IBM Plex Sans',system-ui,sans-serif"></textarea></label>
+</div></sc-if><sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:20px">
+  <div style="font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.04em">PRATINJAU PESAN WHATSAPP</div>
+  <pre style="margin:0;padding:20px;border-radius:10px;background:#F2F5F7;border:1px solid #E1E6EA;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:15px;line-height:1.6;color:#0C1B26;white-space:pre-wrap;word-break:break-word">{{ message }}</pre>
+  <div style="padding:12px 14px;border-radius:8px;background:#F2F5F7;font-size:15px;line-height:1.55;color:#0C1B26;border:1px solid #E1E6EA">Belum ada harga di sini. Tim kami membalas dengan penawaran lewat WhatsApp.</div>
+  <div style="display:flex;flex-wrap:wrap;gap:12px"><a href="{{ waUrl }}" onClick="{{ onSent }}" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:8px;background:#0E6FA6;color:#fff;font-weight:600;font-size:16px;border:2px solid #0E6FA6;box-sizing:border-box">Kirim lewat WhatsApp</a>
+  <button onClick="{{ toStep1 }}" style="min-height:48px;padding:0 24px;border-radius:8px;border:2px solid #E1E6EA;background:#fff;color:#0C1B26;font-family:'IBM Plex Sans',system-ui,sans-serif;font-weight:600;font-size:16px;cursor:pointer">Ubah data</button></div>
+</div></sc-if><sc-if value="{{ s5 }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start">
+  <span style="width:56px;height:56px;border-radius:50%;background:#0E6FA6;display:inline-flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+  <h2 style="margin:0;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-weight:700;font-size:28px;color:#0C1B26">Pesan sudah terbuka di WhatsApp.</h2>
+  <p style="margin:0;font-size:17px;line-height:1.6;color:#3A4650">Selanjutnya tim kami membalas dengan penawaran. Situs ini tidak menyimpan status pesanan.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="lk" href="{{ lk.jad }}" style="display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:8px;border:2px solid #E1E6EA;color:#0C1B26;font-weight:600;box-sizing:border-box">Lihat jadwal {{ tujName }}</a>
+  <button onClick="{{ toStep1 }}" style="min-height:48px;padding:0 24px;border-radius:8px;border:2px solid #E1E6EA;background:#fff;color:#0C1B26;font-family:'IBM Plex Sans',system-ui,sans-serif;font-weight:600;font-size:16px;cursor:pointer">Ubah data</button></div>
+</div></sc-if><sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:24px;border-top:1px solid #E1E6EA">
+  <sc-if value="{{ canBack }}" hint-placeholder-val="{{ true }}"><button onClick="{{ back }}" style="min-height:48px;padding:0 24px;border-radius:8px;border:2px solid #E1E6EA;background:#fff;color:#0C1B26;font-family:'IBM Plex Sans',system-ui,sans-serif;font-weight:600;font-size:16px;cursor:pointer">Kembali</button></sc-if>
+  <sc-if value="{{ firstStep }}" hint-placeholder-val="{{ false }}"><span></span></sc-if>
+  <button onClick="{{ next }}" disabled="{{ nextOff }}" style="{{ nextSt }}">{{ nextLabel }}</button>
+</div></sc-if></div>
+  <aside style="flex:1 1 280px;max-width:360px;min-width:0;align-self:flex-start;padding:24px;border-radius:12px;background:#F2F5F7;display:flex;flex-direction:column;gap:14px">
+  <strong style="font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:20px;color:#0C1B26">Yang perlu Anda siapkan</strong>
+  <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.5;color:#3A4650"><li>Rute dan jenis layanan</li><li>Jenis muatan, komoditas, dan perkiraan berat</li><li>Nama perusahaan dan nomor WhatsApp PIC</li></ul>
+  <span style="font-size:14px;line-height:1.5;color:#5B6770">Data tidak dikirim ke server mana pun. Pesan dibuka di WhatsApp dan Anda yang menekan kirim. Harga dirinci di penawaran.</span>
+</aside>
+</div></div></section>
+<dc-import name="Footer" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mobile":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":2100}}'>
+
+const PORTS=[
+{id:'belawan',n:'Belawan',r:'sumatra',t:'8 sampai 10',tm:[8,10],f:'1x per minggu',rt:'Langsung',dow:[4],bi:false,cut:3,code:'HL-BLW'},
+{id:'palembang',n:'Palembang',r:'sumatra',t:'5 sampai 7',tm:[5,7],f:'1x per minggu',rt:'Langsung',dow:[3],bi:false,cut:3,code:'HL-PLM'},
+{id:'panjang',n:'Panjang',r:'sumatra',t:'3 sampai 4',tm:[3,4],f:'1x per minggu',rt:'Langsung',dow:[2],bi:false,cut:3,code:'HL-PJG'},
+{id:'banjarmasin',n:'Banjarmasin',r:'kalimantan',t:'3 sampai 4',tm:[3,4],f:'2x per minggu',rt:'Langsung',dow:[2,5],bi:false,cut:3,code:'HL-BDJ'},
+{id:'pontianak',n:'Pontianak',r:'kalimantan',t:'4 sampai 5',tm:[4,5],f:'1x per minggu',rt:'Langsung',dow:[1],bi:false,cut:3,code:'HL-PNK'},
+{id:'balikpapan',n:'Balikpapan',r:'kalimantan',t:'4 sampai 5',tm:[4,5],f:'1x per minggu',rt:'Langsung',dow:[3],bi:false,cut:3,code:'HL-BPN'},
+{id:'makassar',n:'Makassar',r:'sulawesi',t:'4 sampai 6',tm:[4,6],f:'2x per minggu',rt:'Langsung',dow:[1,4],bi:false,cut:3,code:'HL-MKS'},
+{id:'kendari',n:'Kendari',r:'sulawesi',t:'7 sampai 9',tm:[7,9],f:'1x per minggu',rt:'Transit Makassar',dow:[5],bi:false,cut:3,code:'HL-KDI'},
+{id:'palu',n:'Palu',r:'sulawesi',t:'8 sampai 10',tm:[8,10],f:'1x per minggu',rt:'Transit Makassar',dow:[2],bi:false,cut:3,code:'HL-PLU'},
+{id:'bitung',n:'Bitung',r:'sulawesi',t:'9 sampai 11',tm:[9,11],f:'2 mingguan',rt:'Transit Makassar',dow:[4],bi:true,cut:4,code:'HL-BIT'},
+{id:'benoa',n:'Benoa',r:'balint',t:'3 sampai 4',tm:[3,4],f:'1x per minggu',rt:'Langsung',dow:[2],bi:false,cut:3,code:'HL-BNO'},
+{id:'lembar',n:'Lembar',r:'balint',t:'4 sampai 5',tm:[4,5],f:'1x per minggu',rt:'Langsung',dow:[3],bi:false,cut:3,code:'HL-LMB'},
+{id:'kupang',n:'Kupang',r:'balint',t:'6 sampai 8',tm:[6,8],f:'2 mingguan',rt:'Transit',dow:[5],bi:true,cut:4,code:'HL-KOE'},
+{id:'ambon',n:'Ambon',r:'malpap',t:'9 sampai 11',tm:[9,11],f:'2 mingguan',rt:'Transit Makassar',dow:[1],bi:true,cut:4,code:'HL-AMQ'},
+{id:'sorong',n:'Sorong',r:'malpap',t:'11 sampai 14',tm:[11,14],f:'2 mingguan',rt:'Transit Makassar',dow:[2],bi:true,cut:4,code:'HL-SOQ'},
+{id:'jayapura',n:'Jayapura',r:'malpap',t:'13 sampai 16',tm:[13,16],f:'2 mingguan',rt:'Transit Makassar',dow:[3],bi:true,cut:4,code:'HL-DJJ'}
+];
+const REGS=[{id:'sumatra',n:'Sumatra'},{id:'kalimantan',n:'Kalimantan'},{id:'sulawesi',n:'Sulawesi'},{id:'balint',n:'Bali dan Nusa Tenggara'},{id:'malpap',n:'Maluku dan Papua'}];
+const REGN={sumatra:'Sumatra',kalimantan:'Kalimantan',sulawesi:'Sulawesi',balint:'Bali dan Nusa Tenggara',malpap:'Maluku dan Papua'};
+const NOSAIL=['2026-12-25','2026-12-31','2027-01-01'];
+const EPOCH=new Date(2026,11,14).getTime();
+const DN=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+const MN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const fmt=(d)=>DN[d.getDay()]+', '+d.getDate()+' '+MN[d.getMonth()];
+const iso=(d)=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addDays=(d,n)=>{const x=new Date(d.getTime());x.setDate(x.getDate()+n);return x;};
+const rng=(a,b)=>a.getMonth()===b.getMonth()?(a.getDate()+' sampai '+b.getDate()+' '+MN[b.getMonth()]):(a.getDate()+' '+MN[a.getMonth()]+' sampai '+b.getDate()+' '+MN[b.getMonth()]);
+const deps=(p,weeks)=>{const out=[];const t0=new Date();t0.setHours(0,0,0,0);for(let i=0;i<weeks*7;i++){const d=addDays(t0,i);if(!p.dow.includes(d.getDay()))continue;if(p.bi){const wk=Math.floor((d.getTime()-EPOCH)/604800000);if(((wk%2)+2)%2!==0)continue;}if(NOSAIL.includes(iso(d)))continue;out.push(d);}return out;};
+const rowOf=(p,d)=>({key:p.code+iso(d),t:d.getTime(),code:p.code,port:p.n,region:REGN[p.r],dep:fmt(d),close:fmt(addDays(d,-p.cut)),arr:rng(addDays(d,p.tm[0]),addDays(d,p.tm[1])),pid:p.id});
+const WA='https://wa.me/62895326422692?text=';
+
+const SVN = ['Kontainer antar pulau', 'Freight forwarding ekspor-impor', 'Customs clearance (PPJK)', 'Trucking first dan last mile', 'Project cargo', 'Gudang transit'];
+const MUN = [{ id: 'fcl20', n: 'FCL 20 ft' }, { id: 'fcl40', n: 'FCL 40 ft atau 40 ft HC' }, { id: 'lcl', n: 'LCL (dalam CBM)' }, { id: 'project', n: 'Project cargo' }];
+const YN = { ya: 'Ya', tidak: 'Tidak', belum: 'Belum tahu' };
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: 1, sent: false, asal: 'semarang', asalTeks: '', tujuan: 'makassar', negara: '', pelLuar: '', tujTeks: '', layanan: '', muatan: 'fcl40', jumlah: '2', cbm: '', komoditas: '', berat: '', tanggal: '',
+      pkJenis: '', pkUnit: '1', pkDim: '', pkBerat: '', pkAlat: 'belum', pkEst: false, trucking: 'belum', customs: 'belum', perusahaan: '', pic: '', wa: '', catatan: '' };
+  }
+  renderVals() {
+    const mobile = !!this.props.mobile;
+    const M = (a, b) => (mobile ? b : a);
+    const lk = { req: M('MintaPenawaran.dc.html','M-MintaPenawaran.dc.html'), net: M('Jaringan.dc.html','M-Jaringan.dc.html'), jad: M('Jadwal.dc.html','M-Jadwal.dc.html'), alat: M('AlatBantu.dc.html','M-AlatBantu.dc.html'), detail: M('Detail.dc.html','M-Detail.dc.html'), lay: 'Layanan.dc.html', tentang: 'Tentang.dc.html', kontak: 'Kontak.dc.html' };
+    lk.home = M('Main.dc.html', 'M-Main1.dc.html');
+    const st = this.state;
+    const keys = ['asal', 'asalTeks', 'tujuan', 'negara', 'pelLuar', 'tujTeks', 'jumlah', 'cbm', 'komoditas', 'berat', 'tanggal', 'pkJenis', 'pkUnit', 'pkDim', 'pkBerat', 'pkAlat', 'trucking', 'customs', 'perusahaan', 'pic', 'wa', 'catatan'];
+    const on = {};
+    keys.forEach((k) => { on[k] = (e) => this.setState({ [k]: e.target.value }); });
+    on.pkEst = (e) => this.setState({ pkEst: !!e.target.checked });
+    const cardSt = (sel) => 'display:flex;flex-direction:column;gap:6px;align-items:flex-start;justify-content:space-between;min-height:76px;padding:14px 16px;border-radius:10px;font-family:"IBM Plex Sans",system-ui,sans-serif;cursor:pointer;box-sizing:border-box;text-align:left;color:#0C1B26;' + (sel ? 'background:#EAF3F9;border:2px solid #0E6FA6;' : 'background:#fff;border:2px solid #C8D1D8;');
+    const svcs = SVN.map((n) => ({ n, sel: st.layanan === n, st: cardSt(st.layanan === n), o: st.layanan === n ? 1 : 0, on: () => this.setState({ layanan: n }) }));
+    const muatans = MUN.map((m) => ({ n: m.n, sel: st.muatan === m.id, st: cardSt(st.muatan === m.id), o: st.muatan === m.id ? 1 : 0, on: () => this.setState({ muatan: m.id }) }));
+    const port = PORTS.find((p) => p.id === st.tujuan);
+    const tujLuar = st.tujuan === 'luar', tujLain = st.tujuan === 'lain';
+    const tujName = port ? port.n : tujLuar ? [st.pelLuar, st.negara].filter(Boolean).join(', ') : tujLain ? st.tujTeks : '';
+    const asalName = st.asal === 'semarang' ? 'Semarang (Tanjung Emas)' : st.asalTeks;
+    const fcl = st.muatan === 'fcl20' || st.muatan === 'fcl40';
+    const num = (x) => { const v = parseFloat(String(x).replace(',', '.')); return isFinite(v) && v > 0 ? v : 0; };
+    const limit = st.muatan === 'fcl20' ? 28200 : 26500;
+    const limName = st.muatan === 'fcl20' ? '20 ft maksimal sekitar 28,2 ton (bervariasi per pelayaran)' : '40 ft HC maksimal sekitar 26,5 ton';
+    let warn = '', block = false;
+    if (fcl && num(st.berat) > limit) { warn = limName + '. Tambah kontainer atau tanya tim kami.'; block = true; }
+    else if (st.muatan === 'lcl' && num(st.cbm) > 33) warn = 'Volume LCL di atas sekitar 33 CBM. Bandingkan dengan FCL, atau tanya tim kami.';
+    else if (st.muatan === 'project') warn = 'Tim kami akan memeriksa dimensi dan berat.';
+    const ok1 = !!st.layanan && (port ? true : tujLuar ? (!!st.negara.trim() && !!st.pelLuar.trim()) : tujLain ? !!st.tujTeks.trim() : false) && (st.asal === 'semarang' || !!st.asalTeks.trim());
+    const volOk = fcl ? num(st.jumlah) > 0 : st.muatan === 'lcl' ? num(st.cbm) > 0 : (num(st.pkUnit) > 0 && !!st.pkJenis.trim() && num(st.pkBerat) > 0);
+    const ok2 = !!st.komoditas.trim() && volOk && (st.muatan === 'project' || num(st.berat) > 0) && !block;
+    const ok3 = !!st.perusahaan.trim() && !!st.pic.trim() && st.wa.replace(/\D/g, '').length >= 9;
+    const step = st.step;
+    const okMap = { 1: ok1, 2: ok2, 3: ok3 };
+    const muatanTxt = st.muatan === 'fcl20' ? 'FCL 20 ft, ' + st.jumlah + ' kontainer' : st.muatan === 'fcl40' ? 'FCL 40 ft atau 40 ft HC, ' + st.jumlah + ' kontainer' : st.muatan === 'lcl' ? 'LCL, ' + st.cbm + ' CBM' : 'Project cargo, ' + st.pkUnit + ' unit ' + st.pkJenis;
+    const nf = (x) => (num(x) ? num(x).toLocaleString('id-ID') : x);
+    const lines = ['Halo Haluan, saya ingin minta penawaran.', '', 'Perusahaan: ' + st.perusahaan, 'PIC: ' + st.pic + ', ' + st.wa, 'Rute: ' + asalName + ' ke ' + tujName, 'Layanan: ' + st.layanan, 'Muatan: ' + muatanTxt, 'Komoditas: ' + st.komoditas];
+    if (st.muatan === 'project') { lines.push('Dimensi per unit: ' + st.pkDim + ' m' + (st.pkEst ? ' (estimasi)' : ''), 'Berat per unit: ' + st.pkBerat + ' ton', 'Alat bongkar di tujuan: ' + YN[st.pkAlat]); }
+    else lines.push('Perkiraan berat: ' + nf(st.berat) + ' kg' + (fcl ? ' per kontainer' : ''));
+    lines.push('Perkiraan tanggal muat: ' + (st.tanggal || 'belum ditentukan'), 'Trucking: ' + YN[st.trucking], 'Customs: ' + YN[st.customs]);
+    if (st.catatan.trim()) lines.push('Catatan: ' + st.catatan.trim());
+    const message = lines.join('\n');
+    const names = ['Rute dan layanan', 'Muatan', 'Perusahaan dan kontak', 'Tinjau'];
+    const steps = names.map((n, i) => { const act = (st.sent ? 5 : step) === i + 1, done = (st.sent ? 5 : step) > i + 1; return { i: String(i + 1), n,
+      dot: 'min-width:28px;height:28px;padding:0;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;font-weight:700;font-size:13px;' + (act || done ? 'background:#0E6FA6;color:#fff;' : 'background:#fff;color:#3A4650;border:2px solid #C8D1D8;'),
+      lb: 'font-size:15px;font-weight:' + (act ? 700 : 500) + ';color:' + (act ? '#0C1B26' : '#5B6770') + ';' }; });
+    const nextOff = step <= 3 ? !okMap[step] : false;
+    const t = new Date(); const today = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
+    return { mobile, lk, v: st, on, svcs, muatans, steps, today, message, tujName: tujName || 'tujuan', waUrl: WA + encodeURIComponent(message),
+      s1: !st.sent && step === 1, s2: !st.sent && step === 2, s3: !st.sent && step === 3, s4: !st.sent && step === 4, s5: st.sent,
+      asalLain: st.asal === 'lain', tujLuar, tujLain, tujTransit: !!port && port.rt !== 'Langsung', tujTransitMsg: port ? 'Rute ke ' + port.n + ': ' + port.rt.toLowerCase() + '. Perkiraan transit ' + port.t + ' hari.' : '',
+      isFcl: fcl, isLcl: st.muatan === 'lcl', isProject: st.muatan === 'project', notProject: st.muatan !== 'project',
+      beratLabel: fcl ? 'PERKIRAAN BERAT PER KONTAINER (KG)' : 'PERKIRAAN BERAT TOTAL (KG)', warn, hasWarn: warn !== '', customsHint: st.customs === 'ya',
+      showNav: !st.sent && step <= 3, canBack: step > 1, firstStep: step === 1,
+      back: () => this.setState({ step: step - 1 }), next: () => this.setState({ step: step + 1 }), nextOff,
+      nextLabel: step === 3 ? 'Tinjau pesan' : 'Lanjut',
+      nextSt: 'min-height:48px;padding:0 28px;border-radius:8px;font-family:"IBM Plex Sans",system-ui,sans-serif;font-weight:600;font-size:16px;box-sizing:border-box;margin-left:auto;' + (nextOff ? 'background:#E1E6EA;color:#5B6770;border:2px solid #E1E6EA;cursor:not-allowed;' : 'background:#0E6FA6;color:#fff;border:2px solid #0E6FA6;cursor:pointer;'),
+      toStep1: () => this.setState({ step: 1, sent: false }), onSent: () => this.setState({ sent: true }) };
+  }
+}
+</script>
+</body>
+</html>

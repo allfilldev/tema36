@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kontak Haluan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{text-decoration:none}
+a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #4FB0E3;outline-offset:2px}
+details>summary{list-style:none;cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+details[open] .fq{transform:rotate(45deg)}
+.fq{transition:transform .2s}
+.card{transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.lk:hover{text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.fq,.card{transition:none}.card:hover{transform:none}}
+</style>
+</helmet>
+<div style="width:100%;background:#fff;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#0C1B26">
+<dc-import name="Header" active="kontak" mobile="{{ mobile }}" hint-size="100%,112px"></dc-import>
+<section style="width:100%;background:#F2F5F7;box-sizing:border-box;padding:clamp(36px,4.5vw,64px) 0;font-family:'IBM Plex Sans',system-ui,sans-serif"><div style="width:100%;max-width:1440px;margin:0 auto;box-sizing:border-box;padding:0 clamp(20px,5.5vw,80px);">
+  <div style="font-size:14px;color:#5B6770;margin-bottom:16px"><a class="lk" href="{{ lk.home }}" style="color:#5B6770">Beranda</a> &nbsp;/&nbsp; <span style="color:#0C1B26;font-weight:600">Kontak</span></div>
+  <h1 style="margin:0;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-weight:700;font-size:clamp(34px,4.4vw,60px);line-height:1.06;letter-spacing:-0.03em;color:#0C1B26;max-width:900px">Hubungi tim Haluan.</h1>
+  <p style="margin:16px 0 0;font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:#3A4650;max-width:720px">Untuk penawaran, pakai form Minta penawaran. Untuk status kiriman, pakai form di bawah.</p></div></section>
+<section style="width:100%;box-sizing:border-box;background:#fff;padding:clamp(48px,6vw,80px) 0;"><div style="width:100%;max-width:1440px;margin:0 auto;box-sizing:border-box;padding:0 clamp(20px,5.5vw,80px);"><div style="display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,56px);align-items:flex-start"><div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:14px">
+  <div style="display:flex;gap:16px;align-items:flex-start;padding:20px;border:1px solid #E1E6EA;border-radius:10px;background:#fff">
+  <span style="flex:none;width:44px;height:44px;border-radius:10px;background:#F2F5F7;display:inline-flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E6FA6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3.500-7.100L21 3l-1 4.500A9 9 0 0 1 21 12z"/><path d="M9 9c0 3 3 6 6 6l1-2-2-1-1 1c-1-.500-2-1.500-2.500-2.500l1-1-1-2z"/></svg></span>
+  <div style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em">WHATSAPP</span><span style="font-size:17px;line-height:1.5;color:#0C1B26"><a class="lk" href="https://wa.me/62895326422692" style="color:#0C1B26;font-weight:600">+62 895-3264-22692</a></span></div></div>
+  <div style="display:flex;gap:16px;align-items:flex-start;padding:20px;border:1px solid #E1E6EA;border-radius:10px;background:#fff">
+  <span style="flex:none;width:44px;height:44px;border-radius:10px;background:#F2F5F7;display:inline-flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E6FA6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+  <div style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em">EMAIL</span><span style="font-size:17px;line-height:1.5;color:#0C1B26"><a class="lk" href="mailto:info@allfilldev.com" style="color:#0C1B26;font-weight:600">info@allfilldev.com</a></span></div></div>
+  <div style="display:flex;gap:16px;align-items:flex-start;padding:20px;border:1px solid #E1E6EA;border-radius:10px;background:#fff">
+  <span style="flex:none;width:44px;height:44px;border-radius:10px;background:#F2F5F7;display:inline-flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E6FA6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/></svg></span>
+  <div style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em">ALAMAT</span><span style="font-size:17px;line-height:1.5;color:#0C1B26">Pd. Bukit Agung No.1 Blok H, Sumurboto, Banyumanik, Semarang<br><span style="font-size:15px;color:#5B6770">Hub operasional: Pelabuhan Tanjung Emas, Semarang</span><br><a class="lk" href="https://maps.app.goo.gl/rhZBkKp7CNydwZQh7" style="color:#0E6FA6;font-weight:600;font-size:15px;display:inline-block;margin-top:6px">Buka di Google Maps</a></span></div></div>
+  <div style="display:flex;gap:16px;align-items:flex-start;padding:20px;border:1px solid #E1E6EA;border-radius:10px;background:#fff">
+  <span style="flex:none;width:44px;height:44px;border-radius:10px;background:#F2F5F7;display:inline-flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E6FA6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+  <div style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em">JAM LAYANAN</span><span style="font-size:17px;line-height:1.5;color:#0C1B26">Senin sampai Sabtu, 07.00 sampai 22.00 WIB</span></div></div>
+  <div style="display:flex;gap:16px;align-items:flex-start;padding:20px;border:1px solid #E1E6EA;border-radius:10px;background:#fff">
+  <span style="flex:none;width:44px;height:44px;border-radius:10px;background:#F2F5F7;display:inline-flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E6FA6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.500 6.500h.01"/></svg></span>
+  <div style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em">INSTAGRAM</span><span style="font-size:17px;line-height:1.5;color:#0C1B26"><a class="lk" href="https://www.instagram.com/allfilldev" style="color:#0C1B26;font-weight:600">@allfilldev</a></span></div></div>
+</div><div id="status" style="flex:1 1 440px;min-width:0;border:1px solid #E1E6EA;border-radius:14px;padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:20px;background:#F2F5F7">
+  <div><h2 style="margin:0;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-weight:700;font-size:clamp(24px,2.4vw,32px);color:#0C1B26">Tanya status kiriman</h2><p style="margin:10px 0 0;font-size:16px;line-height:1.55;color:#3A4650">Kirim nomor BL atau nomor booking. Tim kami membalas lewat WhatsApp.</p></div>
+  <div style="display:flex;flex-direction:column;gap:8px"><span style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em;min-width:0">JENIS NOMOR</span><div style="display:flex;flex-wrap:wrap;gap:10px"><sc-for list="{{ jenis }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.on }}" aria-pressed="{{ c.sel }}" style="{{ c.st }}">{{ c.n }}</button></sc-for></div></div>
+  <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em;min-width:0">NOMOR (MINIMAL 5 HURUF ATAU ANGKA)<input type="text" value="{{ v.nomor }}" onChange="{{ on.nomor }}" placeholder="Contoh: HLSMG240018" style="height:48px;width:100%;box-sizing:border-box;border:1.5px solid #5B6770;border-radius:8px;padding:0 12px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;color:#0C1B26;background:#fff"></label>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em;min-width:0">NAMA PERUSAHAAN (OPSIONAL)<input type="text" value="{{ v.perusahaan }}" onChange="{{ on.perusahaan }}" style="height:48px;width:100%;box-sizing:border-box;border:1.5px solid #5B6770;border-radius:8px;padding:0 12px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;color:#0C1B26;background:#fff"></label>
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em;min-width:0">NOMOR WHATSAPP (OPSIONAL)<input type="tel" value="{{ v.wa }}" onChange="{{ on.wa }}" style="height:48px;width:100%;box-sizing:border-box;border:1.5px solid #5B6770;border-radius:8px;padding:0 12px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;color:#0C1B26;background:#fff"></label></div>
+  <div style="display:flex;flex-direction:column;gap:8px"><span style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B6770;letter-spacing:.03em;min-width:0">PRATINJAU PESAN</span><pre style="margin:0;padding:16px;border-radius:8px;background:#fff;border:1px solid #E1E6EA;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:15px;line-height:1.6;color:#0C1B26;white-space:pre-wrap;word-break:break-word">{{ message }}</pre></div>
+  <sc-if value="{{ valid }}" hint-placeholder-val="{{ false }}"><a href="{{ waUrl }}" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:8px;background:#0E6FA6;color:#fff;font-weight:600;font-size:16px;border:2px solid #0E6FA6;box-sizing:border-box;align-self:flex-start">Kirim lewat WhatsApp</a></sc-if>
+  <sc-if value="{{ invalid }}" hint-placeholder-val="{{ true }}"><button disabled style="min-height:48px;padding:0 24px;border-radius:8px;background:#E1E6EA;color:#5B6770;border:2px solid #E1E6EA;font-family:'IBM Plex Sans',system-ui,sans-serif;font-weight:600;font-size:16px;cursor:not-allowed;align-self:flex-start">Kirim lewat WhatsApp</button></sc-if>
+  <span style="font-size:14px;line-height:1.5;color:#5B6770">Situs ini tidak menampilkan posisi kapal. Tim kami membalas status kiriman lewat WhatsApp.</span>
+</div></div></div></section>
+<section style="width:100%;box-sizing:border-box;background:#F2F5F7;padding:clamp(48px,6vw,80px) 0;"><div style="width:100%;max-width:1440px;margin:0 auto;box-sizing:border-box;padding:0 clamp(20px,5.5vw,80px);"><div style="display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,64px)"><div style="flex:1 1 300px;min-width:0"><div style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;letter-spacing:.04em;color:#0E6FA6;margin-bottom:14px"><span style="width:10px;height:10px;background:#B8402B;display:inline-block"></span>FAQ</div><h2 style="margin:0;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-weight:700;font-size:clamp(28px,3.2vw,44px);line-height:1.12;letter-spacing:-0.02em;color:#0C1B26">Pertanyaan yang sering diajukan.</h2></div><div style="flex:2 1 520px;min-width:0"><div style="border-top:1px solid #E1E6EA"><details style="border-bottom:1px solid #E1E6EA">
+  <summary style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;min-height:44px;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-weight:700;font-size:19px;line-height:1.3;color:#0C1B26"><span>Dokumen apa yang saya perlukan?</span>
+    <svg class="fq" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E6FA6" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:none"><path d="M12 5v14M5 12h14"/></svg></summary>
+  <p style="margin:0 0 20px;font-size:17px;line-height:1.6;color:#3A4650;max-width:720px">Untuk pengiriman antar pulau cukup invoice dan packing list. Untuk ekspor-impor ditambah dokumen kepabeanan, dan kami bantu lewat tim PPJK.</p>
+</details><details style="border-bottom:1px solid #E1E6EA">
+  <summary style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;min-height:44px;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-weight:700;font-size:19px;line-height:1.3;color:#0C1B26"><span>Apakah kargo saya otomatis diasuransikan?</span>
+    <svg class="fq" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E6FA6" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:none"><path d="M12 5v14M5 12h14"/></svg></summary>
+  <p style="margin:0 0 20px;font-size:17px;line-height:1.6;color:#3A4650;max-width:720px">Tidak. Asuransi kargo bersifat opsional dan kami sarankan untuk muatan bernilai tinggi.</p>
+</details><details style="border-bottom:1px solid #E1E6EA">
+  <summary style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;min-height:44px;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-weight:700;font-size:19px;line-height:1.3;color:#0C1B26"><span>Barang apa yang tidak bisa dikirim?</span>
+    <svg class="fq" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E6FA6" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:none"><path d="M12 5v14M5 12h14"/></svg></summary>
+  <p style="margin:0 0 20px;font-size:17px;line-height:1.6;color:#3A4650;max-width:720px">Barang terlarang menurut hukum tidak diterima. Bahan berbahaya dan barang dibatasi perlu deklarasi dan izin, jadi tanyakan ke tim kami sebelum booking.</p>
+</details><details style="border-bottom:1px solid #E1E6EA">
+  <summary style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;min-height:44px;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-weight:700;font-size:19px;line-height:1.3;color:#0C1B26"><span>Bagaimana biaya dihitung?</span>
+    <svg class="fq" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E6FA6" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:none"><path d="M12 5v14M5 12h14"/></svg></summary>
+  <p style="margin:0 0 20px;font-size:17px;line-height:1.6;color:#3A4650;max-width:720px">FCL dihitung per kontainer. LCL dihitung per CBM atau per ton, mana yang lebih besar. Semua komponen biaya dirinci di penawaran.</p>
+</details><details style="border-bottom:1px solid #E1E6EA">
+  <summary style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;min-height:44px;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-weight:700;font-size:19px;line-height:1.3;color:#0C1B26"><span>Apa beda FCL dan LCL?</span>
+    <svg class="fq" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E6FA6" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:none"><path d="M12 5v14M5 12h14"/></svg></summary>
+  <p style="margin:0 0 20px;font-size:17px;line-height:1.6;color:#3A4650;max-width:720px">FCL berarti satu kontainer untuk satu pengirim. LCL berarti berbagi kontainer dan ditagih sesuai volume atau berat muatan Anda.</p>
+</details><details style="border-bottom:1px solid #E1E6EA">
+  <summary style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;min-height:44px;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-weight:700;font-size:19px;line-height:1.3;color:#0C1B26"><span>Bisakah saya melacak kiriman?</span>
+    <svg class="fq" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E6FA6" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:none"><path d="M12 5v14M5 12h14"/></svg></summary>
+  <p style="margin:0 0 20px;font-size:17px;line-height:1.6;color:#3A4650;max-width:720px">Situs ini tidak menampilkan posisi kapal. Kirim nomor BL atau booking lewat form Tanya status kiriman, tim kami membalas lewat WhatsApp.</p>
+</details></div></div></div></div></section>
+<dc-import name="CtaBand" mobile="{{ mobile }}" hint-size="100%,280px"></dc-import>
+<dc-import name="Footer" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mobile":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":2800}}'>
+
+const PORTS=[
+{id:'belawan',n:'Belawan',r:'sumatra',t:'8 sampai 10',tm:[8,10],f:'1x per minggu',rt:'Langsung',dow:[4],bi:false,cut:3,code:'HL-BLW'},
+{id:'palembang',n:'Palembang',r:'sumatra',t:'5 sampai 7',tm:[5,7],f:'1x per minggu',rt:'Langsung',dow:[3],bi:false,cut:3,code:'HL-PLM'},
+{id:'panjang',n:'Panjang',r:'sumatra',t:'3 sampai 4',tm:[3,4],f:'1x per minggu',rt:'Langsung',dow:[2],bi:false,cut:3,code:'HL-PJG'},
+{id:'banjarmasin',n:'Banjarmasin',r:'kalimantan',t:'3 sampai 4',tm:[3,4],f:'2x per minggu',rt:'Langsung',dow:[2,5],bi:false,cut:3,code:'HL-BDJ'},
+{id:'pontianak',n:'Pontianak',r:'kalimantan',t:'4 sampai 5',tm:[4,5],f:'1x per minggu',rt:'Langsung',dow:[1],bi:false,cut:3,code:'HL-PNK'},
+{id:'balikpapan',n:'Balikpapan',r:'kalimantan',t:'4 sampai 5',tm:[4,5],f:'1x per minggu',rt:'Langsung',dow:[3],bi:false,cut:3,code:'HL-BPN'},
+{id:'makassar',n:'Makassar',r:'sulawesi',t:'4 sampai 6',tm:[4,6],f:'2x per minggu',rt:'Langsung',dow:[1,4],bi:false,cut:3,code:'HL-MKS'},
+{id:'kendari',n:'Kendari',r:'sulawesi',t:'7 sampai 9',tm:[7,9],f:'1x per minggu',rt:'Transit Makassar',dow:[5],bi:false,cut:3,code:'HL-KDI'},
+{id:'palu',n:'Palu',r:'sulawesi',t:'8 sampai 10',tm:[8,10],f:'1x per minggu',rt:'Transit Makassar',dow:[2],bi:false,cut:3,code:'HL-PLU'},
+{id:'bitung',n:'Bitung',r:'sulawesi',t:'9 sampai 11',tm:[9,11],f:'2 mingguan',rt:'Transit Makassar',dow:[4],bi:true,cut:4,code:'HL-BIT'},
+{id:'benoa',n:'Benoa',r:'balint',t:'3 sampai 4',tm:[3,4],f:'1x per minggu',rt:'Langsung',dow:[2],bi:false,cut:3,code:'HL-BNO'},
+{id:'lembar',n:'Lembar',r:'balint',t:'4 sampai 5',tm:[4,5],f:'1x per minggu',rt:'Langsung',dow:[3],bi:false,cut:3,code:'HL-LMB'},
+{id:'kupang',n:'Kupang',r:'balint',t:'6 sampai 8',tm:[6,8],f:'2 mingguan',rt:'Transit',dow:[5],bi:true,cut:4,code:'HL-KOE'},
+{id:'ambon',n:'Ambon',r:'malpap',t:'9 sampai 11',tm:[9,11],f:'2 mingguan',rt:'Transit Makassar',dow:[1],bi:true,cut:4,code:'HL-AMQ'},
+{id:'sorong',n:'Sorong',r:'malpap',t:'11 sampai 14',tm:[11,14],f:'2 mingguan',rt:'Transit Makassar',dow:[2],bi:true,cut:4,code:'HL-SOQ'},
+{id:'jayapura',n:'Jayapura',r:'malpap',t:'13 sampai 16',tm:[13,16],f:'2 mingguan',rt:'Transit Makassar',dow:[3],bi:true,cut:4,code:'HL-DJJ'}
+];
+const REGS=[{id:'sumatra',n:'Sumatra'},{id:'kalimantan',n:'Kalimantan'},{id:'sulawesi',n:'Sulawesi'},{id:'balint',n:'Bali dan Nusa Tenggara'},{id:'malpap',n:'Maluku dan Papua'}];
+const REGN={sumatra:'Sumatra',kalimantan:'Kalimantan',sulawesi:'Sulawesi',balint:'Bali dan Nusa Tenggara',malpap:'Maluku dan Papua'};
+const NOSAIL=['2026-12-25','2026-12-31','2027-01-01'];
+const EPOCH=new Date(2026,11,14).getTime();
+const DN=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+const MN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const fmt=(d)=>DN[d.getDay()]+', '+d.getDate()+' '+MN[d.getMonth()];
+const iso=(d)=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addDays=(d,n)=>{const x=new Date(d.getTime());x.setDate(x.getDate()+n);return x;};
+const rng=(a,b)=>a.getMonth()===b.getMonth()?(a.getDate()+' sampai '+b.getDate()+' '+MN[b.getMonth()]):(a.getDate()+' '+MN[a.getMonth()]+' sampai '+b.getDate()+' '+MN[b.getMonth()]);
+const deps=(p,weeks)=>{const out=[];const t0=new Date();t0.setHours(0,0,0,0);for(let i=0;i<weeks*7;i++){const d=addDays(t0,i);if(!p.dow.includes(d.getDay()))continue;if(p.bi){const wk=Math.floor((d.getTime()-EPOCH)/604800000);if(((wk%2)+2)%2!==0)continue;}if(NOSAIL.includes(iso(d)))continue;out.push(d);}return out;};
+const rowOf=(p,d)=>({key:p.code+iso(d),t:d.getTime(),code:p.code,port:p.n,region:REGN[p.r],dep:fmt(d),close:fmt(addDays(d,-p.cut)),arr:rng(addDays(d,p.tm[0]),addDays(d,p.tm[1])),pid:p.id});
+const WA='https://wa.me/62895326422692?text=';
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { jenis: 'bl', nomor: '', perusahaan: '', wa: '' }; }
+  renderVals() {
+    const mobile = !!this.props.mobile;
+    const M = (a, b) => (mobile ? b : a);
+    const lk = { req: M('MintaPenawaran.dc.html','M-MintaPenawaran.dc.html'), net: M('Jaringan.dc.html','M-Jaringan.dc.html'), jad: M('Jadwal.dc.html','M-Jadwal.dc.html'), alat: M('AlatBantu.dc.html','M-AlatBantu.dc.html'), detail: M('Detail.dc.html','M-Detail.dc.html'), lay: 'Layanan.dc.html', tentang: 'Tentang.dc.html', kontak: 'Kontak.dc.html' };
+    lk.home = M('Main.dc.html', 'M-Main1.dc.html');
+    const st = this.state;
+    const on = {};
+    ['nomor', 'perusahaan', 'wa'].forEach((k) => { on[k] = (e) => this.setState({ [k]: e.target.value }); });
+    const sg = (sel) => 'min-height:44px;padding:0 18px;border-radius:8px;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:15px;font-weight:600;cursor:pointer;box-sizing:border-box;' + (sel ? 'background:#0C1B26;color:#fff;border:2px solid #0C1B26;' : 'background:#fff;color:#0C1B26;border:2px solid #C8D1D8;');
+    const jenis = [{ id: 'bl', n: 'No. BL' }, { id: 'booking', n: 'No. booking' }].map((c) => ({ n: c.n, sel: st.jenis === c.id, st: sg(st.jenis === c.id), on: () => this.setState({ jenis: c.id }) }));
+    const label = st.jenis === 'bl' ? 'No. BL' : 'No. booking';
+    const valid = st.nomor.replace(/[^A-Za-z0-9]/g, '').length >= 5;
+    const message = 'Halo Haluan, saya ingin menanyakan status kiriman. ' + label + ': ' + (st.nomor || '(belum diisi)') + '.' + (st.perusahaan.trim() ? ' Perusahaan: ' + st.perusahaan.trim() + '.' : '');
+    return { mobile, lk, v: st, on, jenis, message, valid, invalid: !valid, waUrl: WA + encodeURIComponent(message) };
+  }
+}
+</script>
+</body>
+</html>
